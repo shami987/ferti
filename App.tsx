@@ -1,8 +1,11 @@
 import React from 'react';
-import PhoneLoginScreen from './src/screens/auth/PhoneLoginScreen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import LoginScreen from './src/screens/auth/LoginScreen';
 
-const App = () => {
-  return <PhoneLoginScreen />;
-};
-
-export default App;
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <LoginScreen />
+    </SafeAreaProvider>
+  );
+}
