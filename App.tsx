@@ -1,14 +1,16 @@
 import React from 'react';
 import {Text, StyleSheet} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 
 const App = () => {
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>
-        Welcome to FertiTerra Mobile
-      </Text>
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+        <Text style={styles.title}>
+          Welcome to FertiTerra Mobile
+        </Text>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 };
 
