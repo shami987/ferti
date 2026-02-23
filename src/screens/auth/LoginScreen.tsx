@@ -1,6 +1,6 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 
-export default function LoginScreen() {
+export default function LoginScreen({ navigation }: any) {
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
@@ -29,7 +29,7 @@ export default function LoginScreen() {
         </TouchableOpacity>
 
         <Text style={styles.footer}>
-          Don't have an account? <Text style={styles.link}>Sign up</Text>
+          Don't have an account? <Text style={styles.link} onPress={() => navigation.navigate('signup')}>Sign up</Text>
         </Text>
         <Text style={styles.backLink}>← Back to Home</Text>
       </View>
