@@ -22,7 +22,7 @@ export default function LoginScreen() {
         <TextInput style={styles.input} placeholder="name@example.com" placeholderTextColor="#6C757D" />
 
         <Text style={styles.label}>Password</Text>
-        <TextInput style={styles.input} placeholder="Enter your password" placeholderTextColor="#6C757D" secureTextEntry />
+        <TextInput style={styles.input} placeholder="Enter your password" placeholderTextColor="#6C757D" secureTextEntry={true} />
 
         <TouchableOpacity style={styles.button}>
           <Text style={styles.buttonText}>Sign in</Text>

@@ -1,9 +1,11 @@
-import { Stack } from 'expo-router';
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import LoginScreen from './src/screens/auth/LoginScreen';
 
 export default function App() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" options={{ title: 'FertiTerra' }} />
-    </Stack>
+    <SafeAreaProvider>
+      <LoginScreen />
+    </SafeAreaProvider>
   );
 }

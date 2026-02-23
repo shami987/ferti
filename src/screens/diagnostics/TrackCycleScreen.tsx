@@ -9,10 +9,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 
 const TrackCycleScreen = () => {
-  const router = useRouter();
+  const navigation = useNavigation() as any;
   const [selectedDate, setSelectedDate] = useState('02/23/2026');
   const [selectedIntensity, setSelectedIntensity] = useState('');
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
@@ -42,7 +42,7 @@ const TrackCycleScreen = () => {
       <ScrollView style={styles.scrollView}>
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
             <Ionicons name="arrow-back" size={24} color="#2D3748" />
           </TouchableOpacity>
           <View>
