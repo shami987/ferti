@@ -30,21 +30,21 @@ const slides: Slide[] = [
     title: 'AI-Powered Predictions',
     description: 'Get clear predictions for fertile windows and upcoming periods.',
     accent: '#2A9D8F',
-    emoji: '🤖',
+    emoji: '\u{1F916}',
   },
   {
     id: '3',
     title: 'Expert Consultations',
     description: 'Connect with fertility specialists when you need support.',
     accent: '#E63946',
-    emoji: '👩‍⚕️',
+    emoji: '\u{1F469}\u200D\u2695\uFE0F',
   },
   {
     id: '4',
     title: 'Community Support',
     description: 'Learn from women sharing real fertility journeys and advice.',
     accent: '#2A9D8F',
-    emoji: '💬',
+    emoji: '\u{1F4AC}',
   },
 ];
 
@@ -88,7 +88,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
     navigation.navigate('login');
   };
 
-  const renderSlide: ListRenderItem<Slide> = ({ item, index }) => (
+  const renderSlide: ListRenderItem<Slide> = ({ item }) => (
     <View style={styles.slide}>
       {item.emoji ? (
         <View style={[styles.visualCard, { borderColor: item.accent }]}>

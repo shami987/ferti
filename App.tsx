@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import SplashScreen from './src/screens/auth/SplashScreen';
-import OnboardingScreen from './src/screens/auth/OnboardingScreen';
-import LoginScreen from './src/screens/auth/LoginScreen';
-import SignupScreen from './src/screens/auth/SignupScreen';
+import SplashScreen from './src/features/intro/SplashScreen';
+import OnboardingScreen from './src/features/intro/OnboardingScreen';
+import LoginScreen from './src/features/auth/LoginScreen';
+import SignupScreen from './src/features/auth/SignupScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('splash');

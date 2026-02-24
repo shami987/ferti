@@ -6,7 +6,7 @@ Ferti_Terra_mobile/
 │
 ├── src/
 │   │
-│   ├── screens/                       # Each screen has its own folder
+│   ├── features/                       # Each screen has its own folder
 │   │   │
 │   │   ├── auth/                      # Authentication screens
 │   │   │   ├── components/
@@ -164,29 +164,29 @@ src/navigation/AppNavigator.tsx
 
 Work in your folders:
 
-src/screens/home/
+src/features/home/
 
-src/screens/diagnostics/
+src/features/diagnostics/
 
 src/services/ai/
 
 Ornella
 Works in her folders:
 
-src/screens/tracking/
+src/features/tracking/
 
-src/screens/learn/
+src/features/learn/
 
-src/screens/community/
+src/features/community/
 
 src/components/common/
 
 Aimee
 Works in her folders:
 
-src/screens/profile/
+src/features/profile/
 
-src/screens/updates/
+src/features/updates/
 
 src/store/slices/
 
