@@ -2,7 +2,7 @@
 
 ## Folder Organization
 
-### 📱 screens/
+### 📱 features/
 Feature-based screen folders. Each screen has its own folder with components subfolder.
 
 - **auth/** - Authentication screens (Login, Register, OTP)
@@ -71,22 +71,22 @@ Static assets (images, fonts, icons).
 ## Team Ownership
 
 ### Cephas
-- screens/home/
-- screens/diagnostics/
+- features/home/
+- features/diagnostics/
 - services/api/
 - services/ai/
 - services/telemedicine/
 
 ### Ornella
-- screens/tracking/
-- screens/learn/
-- screens/community/
+- features/tracking/
+- features/learn/
+- features/community/
 - components/common/
 - navigation/
 
 ### Aimee
-- screens/profile/
-- screens/updates/
+- features/profile/
+- features/updates/
 - store/
 - database/
 - services/payment/
@@ -106,3 +106,4 @@ Static assets (images, fonts, icons).
 **Project:** Wombs by FertiTerra  
 **Team:** Cephas, Ornella, Aimee  
 **Duration:** 4 Weeks
+
