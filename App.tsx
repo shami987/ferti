@@ -9,6 +9,7 @@ import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
 import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
+import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('splash');
@@ -52,6 +53,9 @@ export default function App() {
       ) : currentScreen === 'CycleHistory' ? (
         <CycleHistoryScreen navigation={navigation} />
       ) : currentScreen === 'signup' ? (
+      ) : currentScreen === 'forgotPassword' ? (
+        <ForgotPasswordScreen navigation={navigation} />
+      ) : (
         <SignupScreen navigation={navigation} />
       ) : (
         <SplashScreen navigation={navigation} />

@@ -38,6 +38,8 @@ export default function LoginScreen({ navigation }: any) {
     if (emailError || passwordError) return;
 
     navigation.navigate('Tracking');
+    
+    console.log('Sign in:', { email, password });
   };
 
   return (
@@ -74,13 +76,17 @@ export default function LoginScreen({ navigation }: any) {
           style={[styles.input, passwordError ? styles.inputError : null]}
           placeholder="Enter your password"
           placeholderTextColor="#6C757D"
+        <TextInput 
+          style={[styles.input, passwordError ? styles.inputError : null]} 
+          placeholder="Enter your password" 
+          placeholderTextColor="#6C757D" 
           secureTextEntry
           value={password}
           onChangeText={validatePassword}
         />
         {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
 
-        <TouchableOpacity style={styles.forgotPassword}>
+        <TouchableOpacity style={styles.forgotPassword} onPress={() => navigation.navigate('forgotPassword')}>
           <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
         </TouchableOpacity>
 
