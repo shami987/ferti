@@ -4,6 +4,7 @@ import SplashScreen from './src/features/intro/SplashScreen';
 import OnboardingScreen from './src/features/intro/OnboardingScreen';
 import LoginScreen from './src/features/auth/LoginScreen';
 import SignupScreen from './src/features/auth/SignupScreen';
+import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('splash');
@@ -20,6 +21,8 @@ export default function App() {
         <OnboardingScreen navigation={navigation} />
       ) : currentScreen === 'login' ? (
         <LoginScreen navigation={navigation} />
+      ) : currentScreen === 'forgotPassword' ? (
+        <ForgotPasswordScreen navigation={navigation} />
       ) : (
         <SignupScreen navigation={navigation} />
       )}
