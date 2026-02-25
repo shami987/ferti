@@ -72,10 +72,6 @@ export default function LoginScreen({ navigation }: any) {
         {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
 
         <Text style={styles.label}>Password</Text>
-        <TextInput
-          style={[styles.input, passwordError ? styles.inputError : null]}
-          placeholder="Enter your password"
-          placeholderTextColor="#6C757D"
         <TextInput 
           style={[styles.input, passwordError ? styles.inputError : null]} 
           placeholder="Enter your password" 

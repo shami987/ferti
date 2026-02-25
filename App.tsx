@@ -53,10 +53,9 @@ export default function App() {
       ) : currentScreen === 'CycleHistory' ? (
         <CycleHistoryScreen navigation={navigation} />
       ) : currentScreen === 'signup' ? (
+        <SignupScreen navigation={navigation} />
       ) : currentScreen === 'forgotPassword' ? (
         <ForgotPasswordScreen navigation={navigation} />
-      ) : (
-        <SignupScreen navigation={navigation} />
       ) : (
         <SplashScreen navigation={navigation} />
       )}
