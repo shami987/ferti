@@ -7,8 +7,6 @@
 - LoginScreen.tsx
 - RegisterScreen.tsx
 - OTPVerificationScreen.tsx
-- OnboardingScreen.tsx
-- SplashScreen.tsx
 
 ## Components
 - OTPInput.tsx

@@ -2,46 +2,7 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-nativ
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
-export default function LoginScreen() {
-  const navigation = useNavigation();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-
-  const validateEmail = (text: string) => {
-    setEmail(text);
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (text && !emailRegex.test(text)) {
-      setEmailError('Please enter a valid email address');
-    } else {
-      setEmailError('');
-    }
-  };
-
-  const validatePassword = (text: string) => {
-    setPassword(text);
-    if (text && text.length < 8) {
-      setPasswordError('Password must be at least 8 characters');
-    } else {
-      setPasswordError('');
-    }
-  };
-
-  const handleSignIn = () => {
-    if (!email) {
-      setEmailError('Email is required');
-      return;
-    }
-    if (!password) {
-      setPasswordError('Password is required');
-      return;
-    }
-    if (emailError || passwordError) return;
-    
-    console.log('Sign in:', { email, password });
-  };
-
+export default function LoginScreen({ navigation }: any) {
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
@@ -72,15 +33,7 @@ export default function LoginScreen() {
         {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
 
         <Text style={styles.label}>Password</Text>
-        <TextInput 
-          style={[styles.input, passwordError ? styles.inputError : null]} 
-          placeholder="Enter your password" 
-          placeholderTextColor="#6C757D" 
-          secureTextEntry
-          value={password}
-          onChangeText={validatePassword}
-        />
-        {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
+        <TextInput style={styles.input} placeholder="Enter your password" placeholderTextColor="#6C757D" secureTextEntry={true} />
 
         <TouchableOpacity style={styles.forgotPassword}>
           <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
@@ -91,7 +44,7 @@ export default function LoginScreen() {
         </TouchableOpacity>
 
         <Text style={styles.footer}>
-          Don't have an account? <Text style={styles.link} onPress={() => navigation.navigate('Register' as never)}>Sign up</Text>
+          Don't have an account? <Text style={styles.link} onPress={() => navigation.navigate('signup')}>Sign up</Text>
         </Text>
         <Text style={styles.backLink}>← Back to Home</Text>
       </View>

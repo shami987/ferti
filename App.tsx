@@ -1,25 +1,28 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import SplashScreen from './src/screens/auth/SplashScreen';
-import OnboardingScreen from './src/screens/auth/OnboardingScreen';
-import LoginScreen from './src/screens/auth/LoginScreen';
-import RegisterScreen from './src/screens/auth/RegisterScreen';
-import 'react-native-gesture-handler';
+import React, { useState } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import SplashScreen from './src/features/intro/SplashScreen';
+import OnboardingScreen from './src/features/intro/OnboardingScreen';
+import LoginScreen from './src/features/auth/LoginScreen';
+import SignupScreen from './src/features/auth/SignupScreen';
 
-const Stack = createStackNavigator();
+export default function App() {
+  const [currentScreen, setCurrentScreen] = useState('splash');
 
-const App = () => {
+  const navigation = {
+    navigate: (screen: string) => setCurrentScreen(screen)
+  };
+
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="Splash">
-        <Stack.Screen name="Splash" component={SplashScreen} />
-        <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Register" component={RegisterScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <SafeAreaProvider>
+      {currentScreen === 'splash' ? (
+        <SplashScreen navigation={navigation} />
+      ) : currentScreen === 'onboarding' ? (
+        <OnboardingScreen navigation={navigation} />
+      ) : currentScreen === 'login' ? (
+        <LoginScreen navigation={navigation} />
+      ) : (
+        <SignupScreen navigation={navigation} />
+      )}
+    </SafeAreaProvider>
   );
-};
-
-export default App;
+}
