@@ -1,6 +1,5 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
 
 export default function LoginScreen({ navigation }: any) {
   const [email, setEmail] = useState('');
@@ -37,6 +36,8 @@ export default function LoginScreen({ navigation }: any) {
       return;
     }
     if (emailError || passwordError) return;
+
+    navigation.navigate('Tracking');
     
     console.log('Sign in:', { email, password });
   };

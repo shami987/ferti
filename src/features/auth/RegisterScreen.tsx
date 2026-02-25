@@ -4,12 +4,25 @@ import { useNavigation } from '@react-navigation/native';
 
 export default function RegisterScreen() {
   const navigation = useNavigation();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [nameError, setNameError] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [confirmError, setConfirmError] = useState('');
+
+  const validateName = (text: string) => {
+    setName(text);
+    if (text && text.length < 2) {
+      setNameError('Name must be at least 2 characters');
+    } else {
+      setNameError('');
+    }
+  };
 
   const validateEmail = (text: string) => {
     setEmail(text);
@@ -21,10 +34,22 @@ export default function RegisterScreen() {
     }
   };
 
+  const validatePhone = (text: string) => {
+    setPhone(text);
+    const phoneRegex = /^[0-9]{10,}$/;
+    if (text && !phoneRegex.test(text)) {
+      setPhoneError('Please enter a valid phone number (min 10 digits)');
+    } else {
+      setPhoneError('');
+    }
+  };
+
   const validatePassword = (text: string) => {
     setPassword(text);
     if (text && text.length < 8) {
       setPasswordError('Password must be at least 8 characters');
+    } else if (text && !/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(text)) {
+      setPasswordError('Password must contain uppercase, lowercase, and number');
     } else {
       setPasswordError('');
     }
@@ -40,21 +65,32 @@ export default function RegisterScreen() {
   };
 
   const handleSignUp = () => {
+    let hasError = false;
+
+    if (!name) {
+      setNameError('Name is required');
+      hasError = true;
+    }
     if (!email) {
       setEmailError('Email is required');
-      return;
+      hasError = true;
+    }
+    if (!phone) {
+      setPhoneError('Phone number is required');
+      hasError = true;
     }
     if (!password) {
       setPasswordError('Password is required');
-      return;
+      hasError = true;
     }
     if (!confirmPassword) {
       setConfirmError('Please confirm your password');
-      return;
+      hasError = true;
     }
-    if (emailError || passwordError || confirmError) return;
     
-    console.log('Sign up:', { email, password });
+    if (hasError || nameError || emailError || phoneError || passwordError || confirmError) return;
+    
+    console.log('Sign up:', { name, email, phone, password });
   };
 
   return (
@@ -74,6 +110,17 @@ export default function RegisterScreen() {
         <Text style={styles.title}>Create Account</Text>
         <Text style={styles.subtitle}>Sign up to get started</Text>
 
+        <Text style={styles.label}>Full Name</Text>
+        <TextInput 
+          style={[styles.input, nameError ? styles.inputError : null]} 
+          placeholder="John Doe" 
+          placeholderTextColor="#B0B0B0"
+          autoCapitalize="words"
+          value={name}
+          onChangeText={validateName}
+        />
+        {nameError ? <Text style={styles.errorText}>{nameError}</Text> : null}
+
         <Text style={styles.label}>Email</Text>
         <TextInput 
           style={[styles.input, emailError ? styles.inputError : null]} 
@@ -85,6 +132,17 @@ export default function RegisterScreen() {
           onChangeText={validateEmail}
         />
         {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
+
+        <Text style={styles.label}>Phone Number</Text>
+        <TextInput 
+          style={[styles.input, phoneError ? styles.inputError : null]} 
+          placeholder="1234567890" 
+          placeholderTextColor="#B0B0B0"
+          keyboardType="phone-pad"
+          value={phone}
+          onChangeText={validatePhone}
+        />
+        {phoneError ? <Text style={styles.errorText}>{phoneError}</Text> : null}
 
         <Text style={styles.label}>Password</Text>
         <TextInput 
