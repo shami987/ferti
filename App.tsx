@@ -99,8 +99,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderTopColor: '#E5E5E5',
-    paddingBottom: 20,
-    paddingTop: 10,
+    paddingBottom: 8,
+    paddingTop: 6,
+    marginBottom: 24,
   },
   navItem: { flex: 1, alignItems: 'center', paddingVertical: 8 },
 });
