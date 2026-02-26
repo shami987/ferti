@@ -79,7 +79,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
 
   const handleNext = () => {
     if (isLastSlide) {
-      navigation.navigate('home');
+      navigation.navigate('login');
       return;
     }
 
@@ -94,10 +94,6 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
   };
 
   const handleSkip = () => {
-    navigation.navigate('home');
-  };
-
-  const handleSignIn = () => {
     navigation.navigate('login');
   };
 
@@ -117,7 +113,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
               <Text style={styles.startButtonSubtext}>I'm a new member</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity style={styles.signInButton} onPress={handleSignIn}>
+            <TouchableOpacity style={styles.signInButton}>
               <Text style={styles.signInButtonText}>Sign in</Text>
               <Text style={styles.signInButtonSubtext}>Account already exists</Text>
             </TouchableOpacity>
