@@ -1,29 +1,8 @@
-# Community Screen
+# Community Feature
 
-**Owner:** Ornella  
-**Status:** To Do
+Community forum and social features.
 
-## Screens
-- CommunityScreen.tsx
-- ForumScreen.tsx
-- PostDetailScreen.tsx
-- CreatePostScreen.tsx
-- SupportGroupsScreen.tsx
-- GroupDetailScreen.tsx
-- UserProfileScreen.tsx
-
-## Components
-- PostCard.tsx
-- CommentItem.tsx
-- ReactionButtons.tsx
-- UserAvatar.tsx
-- PostEditor.tsx
-- SupportGroupCard.tsx
-
-## Features
-- Forum posts
-- Comments and replies
-- Reactions (likes)
-- Support groups
-- User profiles
-- Post creation
+## Folders
+- `components/` - Post cards, comment sections, user profiles
+- `data/` - Post models, comment types, community groups
+- `services/` - Post management, comments, user interactions

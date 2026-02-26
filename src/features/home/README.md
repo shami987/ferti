@@ -1,21 +1,12 @@
-# Home Screen
+# Home Feature
 
-**Owner:** Cephas  
-**Status:** To Do
+Main dashboard and daily insights.
 
 ## Screens
 - HomeScreen.tsx
-- FertilityDetailsScreen.tsx
+- TodayScreen.tsx
 
-## Components
-- FertilityInsightsCard.tsx
-- QuickActionsSection.tsx
-- GreetingHeader.tsx
-- QuickActionButton.tsx
-- CycleOverviewWidget.tsx
-
-## Features
-- Display fertility insights
-- Show personalized greeting
-- Quick actions (Log Symptoms, View Cycle)
-- AI predictions integration
+## Folders
+- `components/` - Dashboard widgets, cards, charts, greeting header
+- `data/` - Dashboard data types, widget configurations
+- `services/` - Data aggregation, insights generation

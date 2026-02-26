@@ -25,43 +25,43 @@ type OnboardingProps = {
 const slides: Slide[] = [
   {
     id: '1',
-    title: '',
-    description: '',
+    title: 'Welcome to FertiTerra',
+    description: 'Track your cycle, ovulation, and fertility health in one place.',
     accent: '#E63946',
   },
   {
     id: '2',
-    title: '',
-    description: '',
+    title: 'Choose your goal',
+    description: 'Personalize your experience based on what matters most to you.',
     accent: '#E63946',
   },
   {
     id: '3',
-    title: '',
-    description: '',
+    title: 'Tell us your birth year',
+    description: 'Your age helps us improve prediction accuracy for your cycle.',
     accent: '#E63946',
   },
   {
     id: '4',
-    title: '',
-    description: '',
+    title: 'Set your expected due date',
+    description: 'This helps us tailor pregnancy insights to your timeline.',
     accent: '#2A9D8F',
   },
   {
     id: '5',
-    title: '',
-    description: '',
+    title: 'Is your cycle regular?',
+    description: 'Knowing this helps improve ovulation and period predictions.',
     accent: '#2A9D8F',
   },
 ];
 
 export default function OnboardingScreen({ navigation }: OnboardingProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedYear, setSelectedYear] = useState(2006);
-  const [selectedMonth, setSelectedMonth] = useState('Feb');
-  const [selectedDay, setSelectedDay] = useState(26);
-  const [selectedDueYear, setSelectedDueYear] = useState(2026);
+  const [selectedYear, setSelectedYear] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [currentMonth, setCurrentMonth] = useState(new Date());
   const [cycleRegular, setCycleRegular] = useState<string | null>(null);
+  const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const flatListRef = useRef<FlatList<Slide>>(null);
 
   const isLastSlide = currentIndex === slides.length - 1;
@@ -107,55 +107,80 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
     navigation.navigate('login');
   };
 
+  const getDaysInMonth = (date: Date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    return { firstDay, daysInMonth };
+  };
+
+  const changeMonth = (direction: number) => {
+    const newDate = new Date(currentMonth);
+    newDate.setMonth(newDate.getMonth() + direction);
+    setCurrentMonth(newDate);
+  };
+
   const renderSlide: ListRenderItem<Slide> = ({ item }) => (
     <View style={styles.slide}>
       {item.id === '1' ? (
         <View style={styles.welcomeContainer}>
           <Text style={styles.welcomeTitle}>Welcome</Text>
           <Text style={styles.welcomeDescription}>
-            Period prediction, birth control, ovulation and pregnancy tracking within one app.{"\n"}
-            Tailored to meet all your needs.
+            Track your period, predict ovulation, and monitor pregnancy with one app built for your journey.
           </Text>
           
           <View style={styles.welcomeButtons}>
             <TouchableOpacity style={styles.startButton} onPress={handleNext}>
-              <Text style={styles.startButtonText}>Let's start</Text>
-              <Text style={styles.startButtonSubtext}>I'm a new member</Text>
+              <Text style={styles.startButtonText}>Get started</Text>
+              <Text style={styles.startButtonSubtext}>I'm new here</Text>
             </TouchableOpacity>
             
             <TouchableOpacity style={styles.signInButton} onPress={handleSignIn}>
               <Text style={styles.signInButtonText}>Sign in</Text>
-              <Text style={styles.signInButtonSubtext}>Account already exists</Text>
+              <Text style={styles.signInButtonSubtext}>I already have an account</Text>
             </TouchableOpacity>
           </View>
         </View>
       ) : item.id === '2' ? (
         <View style={styles.goalContainer}>
-          <Text style={styles.goalTitle}>What's your goal?</Text>
+          <Text style={styles.goalTitle}>What brings you to FertiTerra?</Text>
           
-          <TouchableOpacity style={styles.goalCard1}>
-            <Text style={styles.goalCardText}>Track my{"\n"}Period</Text>
+          <TouchableOpacity 
+            style={[styles.goalCard2, selectedGoal === 'period' && styles.goalCardSelected]}
+            onPress={() => setSelectedGoal('period')}
+          >
+            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Track my{"\n"}Period</Text>
             <Image source={require('../../../assets/callender.png')} style={styles.goalCardImage} />
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.goalCard2}>
+          <TouchableOpacity 
+            style={[styles.goalCard2, selectedGoal === 'conceive' && styles.goalCardSelected]}
+            onPress={() => setSelectedGoal('conceive')}
+          >
             <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Try to{"\n"}Conceive</Text>
-            <Image source={require('../../../assets/pregnant-test.png')} style={styles.goalCardImage} />
+            <Image source={require('../../../assets/pregnancy-test.png')} style={styles.goalCardImage} />
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.goalCard2}>
-            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Talk with{"\n"}Doctors</Text>
-            <Image source={require('../../../assets/doctor.jpg')} style={styles.goalCardImage} />
+          <TouchableOpacity 
+            style={[styles.goalCard2, selectedGoal === 'doctors' && styles.goalCardSelected]}
+            onPress={() => setSelectedGoal('doctors')}
+          >
+            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Talk to{"\n"}Doctors</Text>
+            <Image source={require('../../../assets/doctor.png')} style={styles.goalCardImage} />
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.goalCard2}>
+          <TouchableOpacity 
+            style={[styles.goalCard2, selectedGoal === 'ai' && styles.goalCardSelected]}
+            onPress={() => setSelectedGoal('ai')}
+          >
             <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Ask{"\n"}AI</Text>
-            <Image source={require('../../../assets/ai.png')} style={styles.goalCardImage} />
+            <Image source={require('../../../assets/blogger.png')} style={styles.goalCardImage} />
           </TouchableOpacity>
         </View>
       ) : item.id === '3' ? (
         <View style={styles.birthYearContainer}>
-          <Text style={styles.birthYearTitle}>What's your birth year?</Text>
+          <Text style={styles.birthYearTitle}>What year were you born?</Text>
           <Text style={styles.birthYearDescription}>
             Understanding your age helps improve predictions, as cycles change with it.
           </Text>
@@ -174,58 +199,62 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
         </View>
       ) : item.id === '4' ? (
         <View style={styles.dueDateContainer}>
-          <Text style={styles.dueDateTitle}>When is your due date?</Text>
-          <Text style={styles.dueDateDescription}>
-            Select the expected due date. You can edit this later in settings.
-          </Text>
+          <Text style={styles.dueDateTitle}>When was your last period?</Text>
           
-          <View style={styles.datePickerContainer}>
-            <ScrollView style={styles.dateColumn} showsVerticalScrollIndicator={false}>
-              {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((month, index) => (
-                <TouchableOpacity
-                  key={month}
-                  style={[styles.dateItem, selectedMonth === month && styles.dateItemSelected]}
-                  onPress={() => setSelectedMonth(month)}
-                >
-                  <Text style={[styles.dateText, selectedMonth === month && styles.dateTextSelected]}>{month}</Text>
-                </TouchableOpacity>
+          <View style={styles.calendar}>
+            <View style={styles.calendarHeader}>
+              <TouchableOpacity onPress={() => changeMonth(-1)}>
+                <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+              </TouchableOpacity>
+              <Text style={styles.calendarMonth}>
+                {currentMonth.toLocaleDateString('en-US', { month: 'long' })}
+              </Text>
+              <TouchableOpacity onPress={() => changeMonth(1)}>
+                <Ionicons name="chevron-forward" size={24} color="#FFFFFF" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.calendarDays}>
+              {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day) => (
+                <Text key={day} style={styles.dayLabel}>{day}</Text>
               ))}
-            </ScrollView>
-            
-            <ScrollView style={styles.dateColumn} showsVerticalScrollIndicator={false}>
-              {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
-                <TouchableOpacity
-                  key={day}
-                  style={[styles.dateItem, selectedDay === day && styles.dateItemSelected]}
-                  onPress={() => setSelectedDay(day)}
-                >
-                  <Text style={[styles.dateText, selectedDay === day && styles.dateTextSelected]}>{day}</Text>
-                </TouchableOpacity>
+            </View>
+
+            <View style={styles.calendarGrid}>
+              {Array.from({ length: getDaysInMonth(currentMonth).firstDay }).map((_, i) => (
+                <View key={`empty-${i}`} style={styles.calendarDay} />
               ))}
-            </ScrollView>
-            
-            <ScrollView style={styles.dateColumn} showsVerticalScrollIndicator={false}>
-              {Array.from({ length: 10 }, (_, i) => 2024 + i).map((year) => (
-                <TouchableOpacity
-                  key={year}
-                  style={[styles.dateItem, selectedDueYear === year && styles.dateItemSelected]}
-                  onPress={() => setSelectedDueYear(year)}
-                >
-                  <Text style={[styles.dateText, selectedDueYear === year && styles.dateTextSelected]}>{year}</Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
+              {Array.from({ length: getDaysInMonth(currentMonth).daysInMonth }).map((_, i) => {
+                const day = i + 1;
+                const date = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
+                const isSelected = selectedDate && (
+                  date.toDateString() === selectedDate.toDateString() ||
+                  (date > selectedDate && date <= new Date(selectedDate.getTime() + 4 * 24 * 60 * 60 * 1000))
+                );
+                return (
+                  <TouchableOpacity
+                    key={day}
+                    style={styles.calendarDay}
+                    onPress={() => setSelectedDate(date)}
+                  >
+                    <View style={[styles.dayCircle, isSelected && styles.dayCircleSelected]}>
+                      <Text style={[styles.dayText, isSelected && styles.dayTextSelected]}>{day}</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
           
           <TouchableOpacity style={styles.notSureButton}>
-            <Text style={styles.notSureText}>I'm not sure</Text>
+            <Text style={styles.notSureText}>Not sure yet</Text>
           </TouchableOpacity>
         </View>
       ) : item.id === '5' ? (
         <View style={styles.cycleContainer}>
-          <Text style={styles.cycleTitle}>Is your menstrual cycle regular?</Text>
+          <Text style={styles.cycleTitle}>Is your cycle usually regular?</Text>
           <Text style={styles.cycleDescription}>
-            The variation of cycle length is less than 7 days
+            A regular cycle usually varies by fewer than 7 days.
           </Text>
           
           <View style={styles.cycleImageContainer}>
@@ -249,7 +278,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
           </View>
           
           <TouchableOpacity style={styles.notSureButton}>
-            <Text style={styles.notSureText}>I'm not sure</Text>
+            <Text style={styles.notSureText}>Not sure yet</Text>
           </TouchableOpacity>
         </View>
       ) : item.emoji ? (
@@ -291,6 +320,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
         keyExtractor={(item) => item.id}
         horizontal
         pagingEnabled
+        scrollEnabled={false}
         showsHorizontalScrollIndicator={false}
         onViewableItemsChanged={onViewableItemsChanged}
         viewabilityConfig={viewabilityConfig}
@@ -370,8 +400,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  goalCardSelected: {
+    borderColor: '#FF4D6D',
   },
   goalCardText: {
     fontSize: 20,
@@ -410,18 +443,18 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     borderRadius: 16,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderWidth: 2,
+    borderColor: 'transparent',
     marginBottom: 12,
   },
   yearItemSelected: {
-    backgroundColor: '#5B5F7D',
-    borderColor: '#5B5F7D',
+    borderColor: '#FF4D6D',
+    backgroundColor: '#F8FAFC',
   },
   yearText: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#94A3B8',
+    color: '#1A1A1A',
   },
   yearTextSelected: {
     color: '#FF4D6D',
@@ -429,20 +462,78 @@ const styles = StyleSheet.create({
   dueDateContainer: {
     flex: 1,
     width: '100%',
-    paddingHorizontal: 32,
-    paddingTop: 60,
+    paddingHorizontal: 20,
+    paddingTop: 80,
+    paddingBottom: 40,
+  },
+  calendar: {
+    backgroundColor: '#2C2E3E',
+    borderRadius: 20,
+    padding: 20,
+    flex: 1,
+    marginBottom: 16,
+  },
+  calendarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  calendarMonth: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  calendarDays: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginBottom: 16,
+  },
+  dayLabel: {
+    fontSize: 11,
+    color: '#8B8D9B',
+    flex: 1,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
+  calendarGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    flex: 1,
+  },
+  calendarDay: {
+    width: '14.28%',
+    aspectRatio: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dayCircle: {
+    width: '85%',
+    aspectRatio: 1,
+    borderRadius: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#4A4C5E',
+  },
+  dayCircleSelected: {
+    backgroundColor: '#FF4D6D',
+    borderColor: '#FF4D6D',
+  },
+  dayText: {
+    fontSize: 14,
+    color: '#FFFFFF',
+    fontWeight: '500',
+  },
+  dayTextSelected: {
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
   dueDateTitle: {
     fontSize: 24,
     fontWeight: '700',
     color: '#1A1A1A',
-    marginBottom: 12,
-  },
-  dueDateDescription: {
-    fontSize: 14,
-    color: '#64748B',
-    lineHeight: 20,
-    marginBottom: 40,
+    marginBottom: 24,
   },
   datePickerContainer: {
     flexDirection: 'row',
@@ -454,22 +545,25 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   dateItem: {
-    backgroundColor: 'transparent',
+    backgroundColor: '#F8FAFC',
     paddingVertical: 16,
     paddingHorizontal: 8,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
     minWidth: 60,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: 'transparent',
   },
   dateItemSelected: {
-    backgroundColor: '#5B5F7D',
-    borderRadius: 12,
+    borderColor: '#FF4D6D',
+    backgroundColor: '#F8FAFC',
   },
   dateText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#64748B',
+    color: '#1A1A1A',
   },
   dateTextSelected: {
     color: '#FF4D6D',
@@ -656,5 +750,22 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: 'center',
     width: '100%',
+  },
+  calendarButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#F8FAFC',
+    paddingVertical: 20,
+    paddingHorizontal: 24,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: '#FF4D6D',
+    marginBottom: 20,
+  },
+  calendarButtonText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#1A1A1A',
   },
 });

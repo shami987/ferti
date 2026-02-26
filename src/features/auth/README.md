@@ -1,14 +1,17 @@
-# Authentication Screens
+# Authentication Feature
 
-**Owner:** All Team Members  
-**Status:** To Do
+User authentication and account management.
 
 ## Screens
 - LoginScreen.tsx
+- SignupScreen.tsx
 - RegisterScreen.tsx
-- OTPVerificationScreen.tsx
+- ForgotPasswordScreen.tsx
+- PhoneLoginScreen.tsx
+- OnboardingScreen.tsx
+- SplashScreen.tsx
 
-## Components
-- OTPInput.tsx
-- PhoneInput.tsx
-- SocialLoginButtons.tsx
+## Folders
+- `components/` - Auth forms, input fields, validation components
+- `data/` - User models, auth tokens, validation schemas
+- `services/` - Login/logout, registration, password reset, token management

@@ -1,27 +1,16 @@
-# Tracking Screen
+# Tracking Feature
 
-**Owner:** Ornella  
-**Status:** To Do
+Cycle tracking and fertility monitoring.
 
 ## Screens
 - TrackingScreen.tsx
 - DailyLogScreen.tsx
-- LogHistoryScreen.tsx
 - CalendarViewScreen.tsx
 - CycleHistoryScreen.tsx
+- LogHistoryScreen.tsx
+- TrackCycleScreen.tsx
 
-## Components
-- SymptomSelector.tsx
-- MoodSelector.tsx
-- TemperatureInput.tsx
-- DischargeSelector.tsx
-- LibidoScale.tsx
-- SleepInput.tsx
-- TrackingCalendar.tsx
-
-## Features
-- Daily symptom logging
-- Mood tracking
-- Calendar view
-- Cycle history
-- Data visualization
+## Folders
+- `components/` - TrackingCalendar, MoodSelector, SymptomSelector, TemperatureInput, etc.
+- `data/` - Cycle models, symptom types, mood enums, temperature records
+- `services/` - Cycle calculations, tracking API, analytics, predictions
