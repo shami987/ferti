@@ -1,5 +1,6 @@
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 
 const cycles = [
   { id: 1, startDate: 'Dec 5, 2024', endDate: 'Dec 9, 2024', length: 28, periodDays: 5 },
@@ -15,8 +16,8 @@ export default function CycleHistoryScreen({ navigation }: any) {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backButton}>←</Text>
+        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <Ionicons name="arrow-back" size={24} color="#1A1A1A" />
         </TouchableOpacity>
         <Text style={styles.title}>Cycle History</Text>
         <View style={{ width: 30 }} />
@@ -39,16 +40,14 @@ export default function CycleHistoryScreen({ navigation }: any) {
         </View>
 
         <Text style={styles.sectionTitle}>Past Cycles</Text>
-        
+
         {cycles.map((cycle) => (
           <View key={cycle.id} style={styles.cycleCard}>
             <View style={styles.cycleHeader}>
               <View style={styles.cycleDot} />
               <View style={styles.cycleInfo}>
                 <Text style={styles.cycleDate}>{cycle.startDate} - {cycle.endDate}</Text>
-                <Text style={styles.cycleMeta}>
-                  Cycle: {cycle.length} days • Period: {cycle.periodDays} days
-                </Text>
+                <Text style={styles.cycleMeta}>Cycle: {cycle.length} days � Period: {cycle.periodDays} days</Text>
               </View>
             </View>
             <View style={styles.cycleBar}>
@@ -63,8 +62,17 @@ export default function CycleHistoryScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8F9FA' },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#E0E0E0' },
-  backButton: { fontSize: 28, color: '#1A1A1A' },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E0E0E0',
+  },
+  backButton: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 20, fontWeight: 'bold', color: '#1A1A1A' },
   content: { flex: 1, padding: 20 },
   statsCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 20, marginBottom: 24 },

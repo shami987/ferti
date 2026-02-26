@@ -41,7 +41,7 @@ export default function TrackingScreen({ navigation }: any) {
             <Text style={styles.actionText}>Daily Log</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('CalendarView')}>
+          <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('calendar')}>
             <View style={styles.actionIconBadge}>
               <Ionicons name="calendar-outline" size={24} color="#2A9D8F" />
             </View>

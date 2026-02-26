@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 import { Dimensions, FlatList, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { ListRenderItem } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Ionicons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 
@@ -16,6 +18,7 @@ type Slide = {
 type OnboardingProps = {
   navigation: {
     navigate: (screen: string) => void;
+    setAuth: (value: boolean) => void;
   };
 };
 
@@ -77,9 +80,11 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
     }
   }).current;
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (isLastSlide) {
-      navigation.navigate('login');
+      await AsyncStorage.setItem('hasCompletedOnboarding', 'true');
+      navigation.setAuth(true);
+      navigation.navigate('today');
       return;
     }
 
@@ -94,6 +99,11 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
   };
 
   const handleSkip = () => {
+    navigation.setAuth(true);
+    navigation.navigate('today');
+  };
+
+  const handleSignIn = () => {
     navigation.navigate('login');
   };
 
@@ -113,7 +123,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
               <Text style={styles.startButtonSubtext}>I'm a new member</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity style={styles.signInButton}>
+            <TouchableOpacity style={styles.signInButton} onPress={handleSignIn}>
               <Text style={styles.signInButtonText}>Sign in</Text>
               <Text style={styles.signInButtonSubtext}>Account already exists</Text>
             </TouchableOpacity>
@@ -264,7 +274,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
     <View style={styles.container}>
       {currentIndex > 0 && (
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backButtonText}>&lt;</Text>
+          <Ionicons name="arrow-back" size={24} color="#1A1A1A" />
         </TouchableOpacity>
       )}
       
@@ -304,8 +314,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
-  backButton: { position: 'absolute', top: 50, left: 20, zIndex: 10, padding: 10 },
-  backButtonText: { fontSize: 24, color: '#1A1A1A', fontWeight: '600' },
+  backButton: { position: 'absolute', top: 50, left: 20, zIndex: 10, width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   skipButton: { position: 'absolute', top: 50, right: 20, zIndex: 10, padding: 10 },
   skipText: { color: '#6C757D', fontSize: 16, fontWeight: '600' },
   slide: {
