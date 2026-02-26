@@ -37,7 +37,8 @@ export default function LoginScreen({ navigation }: any) {
     }
     if (emailError || passwordError) return;
 
-    navigation.navigate('Tracking');
+    navigation.setAuth(true);
+    navigation.navigate('today');
     
     console.log('Sign in:', { email, password });
   };

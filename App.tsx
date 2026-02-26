@@ -1,19 +1,26 @@
 import React, { useState } from 'react';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import SplashScreen from './src/features/intro/SplashScreen';
 import OnboardingScreen from './src/features/intro/OnboardingScreen';
 import LoginScreen from './src/features/auth/LoginScreen';
 import SignupScreen from './src/features/auth/SignupScreen';
+import TodayScreen from './src/features/home/TodayScreen';
 import TrackingScreen from './src/features/tracking/TrackingScreen';
-import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
+import TelemedicineScreen from './src/features/diagnostics/TelemedicineScreen';
+import AIAssistantScreen from './src/features/home/AIAssistantScreen';
+import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
 import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('splash');
+  const [activeTab, setActiveTab] = useState('today');
   const [history, setHistory] = useState<string[]>([]);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const navigation = {
     navigate: (screen: string) => {
@@ -23,7 +30,7 @@ export default function App() {
     goBack: () => {
       setHistory((prev) => {
         if (prev.length === 0) {
-          setCurrentScreen('tracking');
+          setCurrentScreen('today');
           return prev;
         }
         const next = [...prev];
@@ -32,34 +39,68 @@ export default function App() {
         return next;
       });
     },
+    setAuth: (value: boolean) => setIsAuthenticated(value),
+  };
+
+  const mainScreens = ['today', 'tracking', 'calendar', 'ai', 'telemedicine'];
+  const showBottomNav = isAuthenticated && mainScreens.includes(currentScreen);
+
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case 'splash': return <SplashScreen navigation={navigation} />;
+      case 'onboarding': return <OnboardingScreen navigation={navigation} />;
+      case 'login': return <LoginScreen navigation={navigation} />;
+      case 'signup': return <SignupScreen navigation={navigation} />;
+      case 'forgotPassword': return <ForgotPasswordScreen navigation={navigation} />;
+      case 'today': return <TodayScreen navigation={navigation} />;
+      case 'tracking': return <TrackingScreen navigation={navigation} />;
+      case 'calendar': return <CalendarViewScreen navigation={navigation} />;
+      case 'ai': return <AIAssistantScreen navigation={navigation} />;
+      case 'telemedicine': return <TelemedicineScreen navigation={navigation} />;
+      case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
+      case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
+      case 'CycleHistory': return <CycleHistoryScreen navigation={navigation} />;
+      default: return <SplashScreen navigation={navigation} />;
+    }
   };
 
   return (
     <SafeAreaProvider>
-      {currentScreen === 'splash' ? (
-        <SplashScreen navigation={navigation} />
-      ) : currentScreen === 'onboarding' ? (
-        <OnboardingScreen navigation={navigation} />
-      ) : currentScreen === 'login' ? (
-        <LoginScreen navigation={navigation} />
-      ) : currentScreen === 'Tracking' || currentScreen === 'tracking' ? (
-        <TrackingScreen navigation={navigation} />
-      ) : currentScreen === 'DailyLog' ? (
-        <DailyLogScreen navigation={navigation} />
-      ) : currentScreen === 'CalendarView' ? (
-        <CalendarViewScreen navigation={navigation} />
-      ) : currentScreen === 'LogHistory' ? (
-        <LogHistoryScreen navigation={navigation} />
-      ) : currentScreen === 'CycleHistory' ? (
-        <CycleHistoryScreen navigation={navigation} />
-      ) : currentScreen === 'signup' ? (
-        <SignupScreen navigation={navigation} />
-      ) : currentScreen === 'forgotPassword' ? (
-        <ForgotPasswordScreen navigation={navigation} />
-      ) : (
-        <SplashScreen navigation={navigation} />
-      )}
+      <View style={styles.container}>
+        {renderScreen()}
+        {showBottomNav && (
+          <View style={styles.bottomNav}>
+            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
+              <Ionicons name="flower" size={24} color={currentScreen === 'today' ? '#E63946' : '#6C757D'} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('tracking')}>
+              <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : '#6C757D'} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('calendar')}>
+              <Ionicons name="calendar" size={24} color={currentScreen === 'calendar' ? '#E63946' : '#6C757D'} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
+              <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : '#6C757D'} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
+              <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : '#6C757D'} />
+            </TouchableOpacity>
+          </View>
+        )}
+      </View>
     </SafeAreaProvider>
   );
 }
-//
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  bottomNav: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#E5E5E5',
+    paddingBottom: 20,
+    paddingTop: 10,
+  },
+  navItem: { flex: 1, alignItems: 'center', paddingVertical: 8 },
+});
