@@ -1,23 +1,39 @@
-import { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, Animated } from 'react-native';
 
 export default function SplashScreen({ navigation }: any) {
+  const logoScale = useRef(new Animated.Value(0)).current;
+  const logoRotate = useRef(new Animated.Value(0)).current;
+  const brandOpacity = useRef(new Animated.Value(0)).current;
+  const taglineOpacity = useRef(new Animated.Value(0)).current;
+
   useEffect(() => {
+    Animated.sequence([
+      Animated.parallel([
+        Animated.spring(logoScale, { toValue: 1, tension: 50, friction: 7, useNativeDriver: true }),
+        Animated.timing(logoRotate, { toValue: 1, duration: 800, useNativeDriver: true }),
+      ]),
+      Animated.timing(brandOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
+      Animated.timing(taglineOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
+    ]).start();
+
     const timer = setTimeout(() => {
       navigation.navigate('onboarding');
-    }, 2000);
+    }, 3000);
     return () => clearTimeout(timer);
   }, []);
+
+  const rotateY = logoRotate.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
   return (
     <View style={styles.container}>
-      <View style={styles.logo}>
+      <Animated.View style={[styles.logo, { transform: [{ scale: logoScale }, { perspective: 1000 }, { rotateY }] }]}>
         <Text style={styles.logoText}>F</Text>
-      </View>
-      <Text style={styles.brandText}>
+      </Animated.View>
+      <Animated.Text style={[styles.brandText, { opacity: brandOpacity }]}>
         <Text style={styles.brandRed}>Ferti</Text>
         <Text style={styles.brandGreen}>Terra</Text>
-      </Text>
-      <Text style={styles.tagline}>You've Got Questions. We've Got Fertility</Text>
+      </Animated.Text>
+      <Animated.Text style={[styles.tagline, { opacity: taglineOpacity }]}>You've Got Questions. We've Got Fertility</Animated.Text>
     </View>
   );
 }
