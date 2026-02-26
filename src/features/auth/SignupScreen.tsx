@@ -105,7 +105,8 @@ export default function SignupScreen({ navigation }: any) {
       return;
     }
 
-    navigation.navigate('tracking');
+    navigation.setAuth(true);
+    navigation.navigate('today');
   };
 
   return (
