@@ -1,65 +1,178 @@
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, TextInput, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function TodayScreen({ navigation }: any) {
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity>
-          <Ionicons name="settings-outline" size={24} color="#FFFFFF" />
-        </TouchableOpacity>
-        <Text style={styles.date}>Feb 26</Text>
-        <TouchableOpacity>
-          <Ionicons name="notifications-outline" size={24} color="#FFFFFF" />
-        </TouchableOpacity>
-      </View>
-
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.periodCard}>
-          <Text style={styles.periodTitle}>Next Period</Text>
-          <Text style={styles.periodDays}>3 Days Left</Text>
-          <Text style={styles.ovulation}>Next ovulation: 17 days left</Text>
-          <TouchableOpacity style={styles.periodButton}>
-            <Text style={styles.periodButtonText}>Period Starts</Text>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <View style={styles.avatar}>
+              <Ionicons name="person" size={24} color="#FFFFFF" />
+            </View>
+            <View>
+              <Text style={styles.greeting}>Hey, Ornella!</Text>
+              <Text style={styles.subtitle}>Track your fertility journey</Text>
+            </View>
+          </View>
+          <TouchableOpacity style={styles.notificationBtn}>
+            <Ionicons name="notifications" size={24} color="#E63946" />
+            <View style={styles.badge} />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.quickCards}>
-          <TouchableOpacity style={styles.card}>
-            <Text style={styles.cardTitle}>Partner Mode</Text>
+        {/* Hero Card */}
+        <View style={styles.heroCard}>
+          <View style={styles.heroContent}>
+            <Text style={styles.heroTitle}>Your fertility is{' \n'}important</Text>
+            <Text style={styles.heroSubtitle}>Looking for guidance?</Text>
+            <TouchableOpacity style={styles.bookBtn}>
+              <Text style={styles.bookBtnText}>Track Now</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.heroIcon}>
+            <MaterialCommunityIcons name="flower-tulip" size={80} color="#FFFFFF" />
+          </View>
+        </View>
+
+        {/* Quick Services */}
+        <View style={styles.servicesContainer}>
+          <TouchableOpacity style={styles.serviceCard}>
+            <View style={[styles.serviceIcon, { backgroundColor: '#E8F5F3' }]}>
+              <MaterialCommunityIcons name="calendar-heart" size={28} color="#2A9D8F" />
+            </View>
+            <Text style={styles.serviceText}>Cycle</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.card}>
-            <Text style={styles.cardTitle}>CYCLE DAY</Text>
-            <Text style={styles.cycleDay}>26</Text>
+          
+          <TouchableOpacity style={styles.serviceCard}>
+            <View style={[styles.serviceIcon, { backgroundColor: '#FFE8EA' }]}>
+              <MaterialCommunityIcons name="heart-pulse" size={28} color="#E63946" />
+            </View>
+            <Text style={styles.serviceText}>Ovulation</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.serviceCard}>
+            <View style={[styles.serviceIcon, { backgroundColor: '#FFF4E6' }]}>
+              <Ionicons name="fitness" size={28} color="#F4A261" />
+            </View>
+            <Text style={styles.serviceText}>Symptoms</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.serviceCard}>
+            <View style={[styles.serviceIcon, { backgroundColor: '#F0E6FF' }]}>
+              <Ionicons name="ellipsis-horizontal" size={28} color="#9D4EDD" />
+            </View>
+            <Text style={styles.serviceText}>More</Text>
           </TouchableOpacity>
         </View>
 
-        <View style={styles.feelingCard}>
-          <Text style={styles.feelingTitle}>How are you feeling today?</Text>
-          <Text style={styles.feelingSubtitle}>Tell us more about your body</Text>
+        {/* Search Bar */}
+        <View style={styles.searchContainer}>
+          <Ionicons name="search" size={20} color="#6C757D" />
+          <TextInput 
+            style={styles.searchInput} 
+            placeholder="Looking for health service?"
+            placeholderTextColor="#B0B0B0"
+          />
+          <TouchableOpacity>
+            <Ionicons name="options" size={20} color="#6C757D" />
+          </TouchableOpacity>
         </View>
+
+        {/* Featured Section */}
+        <View style={styles.featuredHeader}>
+          <Text style={styles.featuredTitle}>Featured Service</Text>
+        </View>
+
+        {/* Featured Cards */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.featuredScroll}>
+          <View style={styles.featuredCard}>
+            <Image 
+              source={require('../../../assets/doctor1.webp')}
+              style={styles.featuredImage}
+              resizeMode="cover"
+            />
+            <View style={styles.featuredInfo}>
+              <Text style={styles.doctorName}>Dr. Cephas</Text>
+              <Text style={styles.doctorSpecialty}>Fertility Specialist{' \n'}and Gynecologist</Text>
+              <View style={styles.ratingRow}>
+                <Ionicons name="star" size={14} color="#F4A261" />
+                <Text style={styles.rating}>4.7</Text>
+              </View>
+              <View style={styles.statusBadge}>
+                <Text style={styles.statusText}>Available</Text>
+              </View>
+              <View style={styles.timeSlot}>
+                <Ionicons name="time" size={14} color="#FFFFFF" />
+                <Text style={styles.timeText}>4:00PM - 9:00PM</Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.featuredCard}>
+            <Image 
+              source={require('../../../assets/doctor2.jpeg')}
+              style={styles.featuredImage}
+              resizeMode="cover"
+            />
+            <View style={styles.featuredInfo}>
+              <Text style={styles.doctorName}>Dr. Mizero Aime</Text>
+              <Text style={styles.doctorSpecialty}>Reproductive{' \n'}Endocrinologist</Text>
+              <View style={styles.ratingRow}>
+                <Ionicons name="star" size={14} color="#F4A261" />
+                <Text style={styles.rating}>4.8</Text>
+              </View>
+              <View style={styles.statusBadge}>
+                <Text style={styles.statusText}>Available</Text>
+              </View>
+              <View style={styles.timeSlot}>
+                <Ionicons name="time" size={14} color="#FFFFFF" />
+                <Text style={styles.timeText}>3:00PM - 8:00PM</Text>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1A1A1A' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 16, backgroundColor: '#E63946' },
-  date: { fontSize: 18, fontWeight: '600', color: '#FFFFFF' },
-  content: { flex: 1, padding: 20 },
-  periodCard: { backgroundColor: '#E63946', borderRadius: 20, padding: 24, alignItems: 'center', marginBottom: 20 },
-  periodTitle: { fontSize: 16, color: '#FFFFFF', marginBottom: 8 },
-  periodDays: { fontSize: 48, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 4 },
-  ovulation: { fontSize: 14, color: '#FFFFFF', opacity: 0.9, marginBottom: 20 },
-  periodButton: { backgroundColor: '#FFFFFF', paddingHorizontal: 32, paddingVertical: 12, borderRadius: 25 },
-  periodButtonText: { color: '#E63946', fontSize: 16, fontWeight: '600' },
-  quickCards: { flexDirection: 'row', gap: 12, marginBottom: 20 },
-  card: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 16, padding: 20, minHeight: 120 },
-  cardTitle: { fontSize: 14, fontWeight: '600', color: '#1A1A1A' },
-  cycleDay: { fontSize: 36, fontWeight: 'bold', color: '#E63946', marginTop: 8 },
-  feelingCard: { backgroundColor: '#2A9D8F', borderRadius: 16, padding: 20 },
-  feelingTitle: { fontSize: 18, fontWeight: '600', color: '#FFFFFF', marginBottom: 4 },
-  feelingSubtitle: { fontSize: 14, color: '#FFFFFF', opacity: 0.9 },
+  container: { flex: 1, backgroundColor: '#F8F9FA' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 10, paddingBottom: 20, backgroundColor: '#FFFFFF' },
+  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  avatar: { width: 50, height: 50, borderRadius: 25, backgroundColor: '#2A9D8F', justifyContent: 'center', alignItems: 'center' },
+  greeting: { fontSize: 16, fontWeight: '600', color: '#1A1A1A' },
+  subtitle: { fontSize: 12, color: '#6C757D', marginTop: 2 },
+  notificationBtn: { position: 'relative' },
+  badge: { position: 'absolute', top: 0, right: 0, width: 8, height: 8, borderRadius: 4, backgroundColor: '#E63946' },
+  heroCard: { backgroundColor: '#2A9D8F', marginHorizontal: 20, marginTop: 20, borderRadius: 20, padding: 20, flexDirection: 'row', justifyContent: 'space-between' },
+  heroContent: { flex: 1 },
+  heroTitle: { fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 8 },
+  heroSubtitle: { fontSize: 14, color: '#FFFFFF', opacity: 0.9, marginBottom: 16 },
+  bookBtn: { backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 20, alignSelf: 'flex-start' },
+  bookBtnText: { color: '#2A9D8F', fontSize: 14, fontWeight: '600' },
+  heroIcon: { justifyContent: 'center', alignItems: 'center' },
+  servicesContainer: { flexDirection: 'row', backgroundColor: '#FFFFFF', marginHorizontal: 20, marginTop: 20, borderRadius: 20, padding: 16, justifyContent: 'space-around' },
+  serviceCard: { alignItems: 'center', gap: 8 },
+  serviceIcon: { width: 56, height: 56, borderRadius: 28, justifyContent: 'center', alignItems: 'center' },
+  serviceText: { fontSize: 12, color: '#1A1A1A', fontWeight: '500' },
+  searchContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', marginHorizontal: 20, marginTop: 20, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, gap: 12 },
+  searchInput: { flex: 1, fontSize: 14, color: '#1A1A1A' },
+  featuredHeader: { paddingHorizontal: 20, marginTop: 24, marginBottom: 16 },
+  featuredTitle: { fontSize: 18, fontWeight: '600', color: '#2A9D8F' },
+  featuredScroll: { paddingLeft: 20 },
+  featuredCard: { width: 200, backgroundColor: '#FFFFFF', borderRadius: 16, marginRight: 16, overflow: 'hidden', marginBottom: 20 },
+  featuredImage: { height: 140, width: '100%', backgroundColor: '#F0F0F0' },
+  featuredInfo: { padding: 12 },
+  doctorName: { fontSize: 15, fontWeight: '600', color: '#1A1A1A', marginBottom: 4 },
+  doctorSpecialty: { fontSize: 11, color: '#6C757D', marginBottom: 8, lineHeight: 16 },
+  ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 8 },
+  rating: { fontSize: 12, color: '#1A1A1A', fontWeight: '500' },
+  statusBadge: { backgroundColor: '#E8F5F3', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, alignSelf: 'flex-start', marginBottom: 8 },
+  statusText: { fontSize: 10, color: '#2A9D8F', fontWeight: '600' },
+  timeSlot: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#2A9D8F', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 12, gap: 4 },
+  timeText: { fontSize: 10, color: '#FFFFFF', fontWeight: '500' },
 });
