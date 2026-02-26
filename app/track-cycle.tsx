@@ -1,4 +1,4 @@
-import TrackCycleScreen from '../src/features/diagnostics/TrackCycleScreen';
+import TrackCycleScreen from '../src/features/tracking/TrackCycleScreen';
 
 export default function TrackCycleRoute() {
   return <TrackCycleScreen />;

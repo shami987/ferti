@@ -1,28 +1,8 @@
-# Learn Screen
+# Learn Feature
 
-**Owner:** Ornella  
-**Status:** To Do
+Educational content and resources.
 
-## Screens
-- LearnScreen.tsx
-- ArticleListScreen.tsx
-- ArticleDetailScreen.tsx
-- VideoListScreen.tsx
-- VideoPlayerScreen.tsx
-- BookmarksScreen.tsx
-
-## Components
-- ArticleCard.tsx
-- VideoCard.tsx
-- CategoryChip.tsx
-- SearchBar.tsx
-- BookmarkButton.tsx
-- ProgressBar.tsx
-
-## Features
-- Educational articles
-- Video content
-- Search functionality
-- Bookmarks
-- Reading progress tracking
-- Categories/topics
+## Folders
+- `components/` - Article cards, video players, course lists, search bar
+- `data/` - Article models, video types, course structures
+- `services/` - Content fetching, progress tracking, bookmarks

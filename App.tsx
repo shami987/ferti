@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import SplashScreen from './src/features/intro/SplashScreen';
-import OnboardingScreen from './src/features/intro/OnboardingScreen';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import SplashScreen from './src/features/onboarding/SplashScreen';
+import OnboardingScreen from './src/features/onboarding/OnboardingScreen';
 import LoginScreen from './src/features/auth/LoginScreen';
 import SignupScreen from './src/features/auth/SignupScreen';
 import TodayScreen from './src/features/home/TodayScreen';
 import TrackingScreen from './src/features/tracking/TrackingScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
-import TelemedicineScreen from './src/features/diagnostics/TelemedicineScreen';
-import AIAssistantScreen from './src/features/home/AIAssistantScreen';
+import TelemedicineScreen from './src/features/telemedicine/TelemedicineScreen';
+import AIAssistantScreen from './src/features/ai-assistant/AIAssistantScreen';
 import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
 import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
@@ -21,6 +22,18 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('today');
   const [history, setHistory] = useState<string[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    checkOnboardingStatus();
+  }, []);
+
+  const checkOnboardingStatus = async () => {
+    const hasCompleted = await AsyncStorage.getItem('hasCompletedOnboarding');
+    if (hasCompleted === 'true') {
+      setIsAuthenticated(true);
+      setCurrentScreen('today');
+    }
+  };
 
   const navigation = {
     navigate: (screen: string) => {

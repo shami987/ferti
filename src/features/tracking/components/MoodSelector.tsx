@@ -1,19 +1,11 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-
-const moods = [
-  { id: 'happy', label: 'Happy', icon: 'smile' },
-  { id: 'sad', label: 'Sad', icon: 'frown' },
-  { id: 'anxious', label: 'Anxious', icon: 'alert-circle' },
-  { id: 'angry', label: 'Angry', icon: 'slash' },
-  { id: 'calm', label: 'Calm', icon: 'circle' },
-  { id: 'energetic', label: 'Energetic', icon: 'zap' },
-];
+import { MOODS } from '../data/moods';
 
 export default function MoodSelector({ selected, onSelect }: any) {
   return (
     <View style={styles.container}>
-      {moods.map((mood) => (
+      {MOODS.map((mood) => (
         <TouchableOpacity
           key={mood.id}
           style={[styles.item, selected === mood.id && styles.selected]}
