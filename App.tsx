@@ -60,7 +60,7 @@ export default function App() {
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
       case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
       case 'CycleHistory': return <CycleHistoryScreen navigation={navigation} />;
-      default: return <SplashScreen navigation={navigation} />;
+      default: return <OnboardingScreen navigation={navigation} />;
     }
   };
 
