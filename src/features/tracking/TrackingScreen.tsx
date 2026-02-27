@@ -1,11 +1,37 @@
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function TrackingScreen({ navigation }: any) {
-  const currentDay = 15;
-  const cycleLength = 28;
-  const nextPeriod = 13;
+  const [currentDay, setCurrentDay] = useState(1);
+  const [cycleLength, setCycleLength] = useState(28);
+  const [nextPeriod, setNextPeriod] = useState(0);
+  const [isFertile, setIsFertile] = useState(false);
+
+  useEffect(() => {
+    loadCycleData();
+  }, []);
+
+  const loadCycleData = async () => {
+    const data = await AsyncStorage.getItem('cycleData');
+    if (data) {
+      const { lastPeriodDate, cycleLength: length } = JSON.parse(data);
+      const [day, month, year] = lastPeriodDate.split('/');
+      const lastPeriod = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+      const today = new Date();
+      const daysSinceLastPeriod = Math.floor((today.getTime() - lastPeriod.getTime()) / (1000 * 60 * 60 * 24));
+      
+      const day_in_cycle = (daysSinceLastPeriod % length) + 1;
+      const days_until_next = length - (daysSinceLastPeriod % length);
+      
+      setCurrentDay(day_in_cycle);
+      setCycleLength(length);
+      setNextPeriod(days_until_next);
+      setIsFertile(day_in_cycle >= 12 && day_in_cycle <= 16);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -28,10 +54,34 @@ export default function TrackingScreen({ navigation }: any) {
 
         <View style={styles.fertileCard}>
           <View style={styles.fertileInfo}>
-            <Text style={styles.fertileTitle}>Fertile Window</Text>
-            <Text style={styles.fertileText}>You're in your fertile window today</Text>
+            <Text style={styles.fertileTitle}>{isFertile ? 'Fertile Window' : 'Not Fertile'}</Text>
+            <Text style={styles.fertileText}>
+              {isFertile ? "You're in your fertile window today" : "You're not in your fertile window"}
+            </Text>
           </View>
         </View>
+
+        <TouchableOpacity style={styles.settingsCard} onPress={() => navigation.navigate('ManageProfiles')}>
+          <View style={styles.settingsIcon}>
+            <Ionicons name="people-outline" size={24} color="#9D4EDD" />
+          </View>
+          <View style={styles.settingsContent}>
+            <Text style={styles.settingsTitle}>Track Friend's Cycle</Text>
+            <Text style={styles.settingsText}>Add and monitor multiple cycles</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={24} color="#6C757D" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.settingsCard} onPress={() => navigation.navigate('CycleSettings')}>
+          <View style={styles.settingsIcon}>
+            <Ionicons name="settings-outline" size={24} color="#4F46E5" />
+          </View>
+          <View style={styles.settingsContent}>
+            <Text style={styles.settingsTitle}>Update Cycle Data</Text>
+            <Text style={styles.settingsText}>Change your period start date</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={24} color="#6C757D" />
+        </TouchableOpacity>
 
         <View style={styles.quickActions}>
           <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('DailyLog')}>
@@ -115,10 +165,15 @@ const styles = StyleSheet.create({
   },
   progressBar: { height: '100%', backgroundColor: '#FFFFFF', borderRadius: 4 },
   nextPeriod: { fontSize: 14, color: '#FFFFFF', textAlign: 'center', opacity: 0.9 },
-  fertileCard: { backgroundColor: '#E5F5F3', borderRadius: 16, padding: 16, marginBottom: 20 },
+  fertileCard: { backgroundColor: '#E5F5F3', borderRadius: 16, padding: 16, marginBottom: 16 },
   fertileInfo: { flex: 1 },
   fertileTitle: { fontSize: 16, fontWeight: '600', color: '#2A9D8F', marginBottom: 2 },
   fertileText: { fontSize: 13, color: '#2A9D8F' },
+  settingsCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
+  settingsIcon: { width: 48, height: 48, borderRadius: 12, backgroundColor: '#F8F9FA', justifyContent: 'center', alignItems: 'center', marginRight: 12 },
+  settingsContent: { flex: 1 },
+  settingsTitle: { fontSize: 15, fontWeight: '600', color: '#1A1A1A', marginBottom: 2 },
+  settingsText: { fontSize: 13, color: '#6C757D' },
   quickActions: { flexDirection: 'row', gap: 12, marginBottom: 24 },
   actionButton: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 16, padding: 20, alignItems: 'center' },
   actionIconBadge: {
