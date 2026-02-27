@@ -28,7 +28,7 @@ export default function TodayScreen({ navigation }: any) {
           <View style={styles.heroContent}>
             <Text style={styles.heroTitle}>Your fertility is{' \n'}important</Text>
             <Text style={styles.heroSubtitle}>Looking for guidance?</Text>
-            <TouchableOpacity style={styles.bookBtn}>
+            <TouchableOpacity style={styles.bookBtn} onPress={() => navigation.navigate('tracking')}>
               <Text style={styles.bookBtnText}>Track Now</Text>
             </TouchableOpacity>
           </View>
@@ -39,28 +39,28 @@ export default function TodayScreen({ navigation }: any) {
 
         {/* Quick Services */}
         <View style={styles.servicesContainer}>
-          <TouchableOpacity style={styles.serviceCard}>
+          <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('tracking')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#E8F5F3' }]}>
               <MaterialCommunityIcons name="calendar-heart" size={28} color="#2A9D8F" />
             </View>
             <Text style={styles.serviceText}>Cycle</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.serviceCard}>
+          <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('tracking')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#FFE8EA' }]}>
               <MaterialCommunityIcons name="heart-pulse" size={28} color="#E63946" />
             </View>
             <Text style={styles.serviceText}>Ovulation</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.serviceCard}>
+          <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('DailyLog')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#FFF4E6' }]}>
               <Ionicons name="fitness" size={28} color="#F4A261" />
             </View>
             <Text style={styles.serviceText}>Symptoms</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.serviceCard}>
+          <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('settings')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#F0E6FF' }]}>
               <Ionicons name="ellipsis-horizontal" size={28} color="#9D4EDD" />
             </View>
@@ -134,6 +134,71 @@ export default function TodayScreen({ navigation }: any) {
             </View>
           </View>
         </ScrollView>
+
+        {/* App Features Section */}
+        <View style={styles.featuresSection}>
+          <Text style={styles.featuresTitle}>What You Can Do</Text>
+          
+          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('tracking')}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="calendar-outline" size={28} color="#E63946" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>Track Your Cycle</Text>
+              <Text style={styles.featureText}>Monitor periods, ovulation, and fertility windows with accurate predictions</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('DailyLog')}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="fitness-outline" size={28} color="#E63946" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>Log Symptoms</Text>
+              <Text style={styles.featureText}>Track mood, temperature, sleep, and other health metrics daily</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('ai')}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="sparkles-outline" size={28} color="#2A9D8F" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>AI Assistant</Text>
+              <Text style={styles.featureText}>Get instant answers to fertility questions and personalized insights</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('telemedicine')}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="videocam-outline" size={28} color="#2A9D8F" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>Consult Doctors</Text>
+              <Text style={styles.featureText}>Video consultations with fertility specialists and gynecologists</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('tracking')}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="people-outline" size={28} color="#9D4EDD" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>Partner Mode</Text>
+              <Text style={styles.featureText}>Share cycle information with your partner for better planning</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('CycleHistory')}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="analytics-outline" size={28} color="#F4A261" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>Insights & Reports</Text>
+              <Text style={styles.featureText}>View cycle patterns, trends, and detailed health analytics</Text>
+            </View>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -175,4 +240,11 @@ const styles = StyleSheet.create({
   statusText: { fontSize: 10, color: '#2A9D8F', fontWeight: '600' },
   timeSlot: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#2A9D8F', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 12, gap: 4 },
   timeText: { fontSize: 10, color: '#FFFFFF', fontWeight: '500' },
+  featuresSection: { paddingHorizontal: 20, marginTop: 24, marginBottom: 40 },
+  featuresTitle: { fontSize: 20, fontWeight: '600', color: '#1A1A1A', marginBottom: 16 },
+  featureCard: { flexDirection: 'row', backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginBottom: 12, gap: 16 },
+  featureIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#F8F9FA', justifyContent: 'center', alignItems: 'center' },
+  featureContent: { flex: 1 },
+  featureTitle: { fontSize: 16, fontWeight: '600', color: '#1A1A1A', marginBottom: 4 },
+  featureText: { fontSize: 13, color: '#6C757D', lineHeight: 18 },
 });

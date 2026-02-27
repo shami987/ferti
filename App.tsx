@@ -12,6 +12,7 @@ import TrackingScreen from './src/features/tracking/TrackingScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
 import TelemedicineScreen from './src/features/telemedicine/TelemedicineScreen';
 import AIAssistantScreen from './src/features/ai-assistant/AIAssistantScreen';
+import SettingsScreen from './src/features/profile/SettingsScreen';
 import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
 import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
@@ -31,7 +32,10 @@ export default function App() {
     const hasCompleted = await AsyncStorage.getItem('hasCompletedOnboarding');
     if (hasCompleted === 'true') {
       setIsAuthenticated(true);
-      setCurrentScreen('today');
+      // Skip onboarding but still show splash, then go to today
+      setTimeout(() => {
+        setCurrentScreen('today');
+      }, 3000);
     }
   };
 
@@ -55,7 +59,7 @@ export default function App() {
     setAuth: (value: boolean) => setIsAuthenticated(value),
   };
 
-  const mainScreens = ['today', 'tracking', 'calendar', 'ai', 'telemedicine'];
+  const mainScreens = ['today', 'tracking', 'ai', 'telemedicine', 'settings'];
   const showBottomNav = isAuthenticated && mainScreens.includes(currentScreen);
 
   const renderScreen = () => {
@@ -70,6 +74,7 @@ export default function App() {
       case 'calendar': return <CalendarViewScreen navigation={navigation} />;
       case 'ai': return <AIAssistantScreen navigation={navigation} />;
       case 'telemedicine': return <TelemedicineScreen navigation={navigation} />;
+      case 'settings': return <SettingsScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
       case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
       case 'CycleHistory': return <CycleHistoryScreen navigation={navigation} />;
@@ -84,19 +89,19 @@ export default function App() {
         {showBottomNav && (
           <View style={styles.bottomNav}>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
-              <Ionicons name="flower" size={24} color={currentScreen === 'today' ? '#E63946' : '#6C757D'} />
+              <Ionicons name="home" size={24} color={currentScreen === 'today' ? '#E63946' : '#6C757D'} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('tracking')}>
               <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : '#6C757D'} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('calendar')}>
-              <Ionicons name="calendar" size={24} color={currentScreen === 'calendar' ? '#E63946' : '#6C757D'} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
               <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : '#6C757D'} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
               <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : '#6C757D'} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('settings')}>
+              <Ionicons name="settings" size={24} color={currentScreen === 'settings' ? '#6C757D' : '#6C757D'} />
             </TouchableOpacity>
           </View>
         )}
