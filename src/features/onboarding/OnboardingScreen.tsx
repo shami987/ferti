@@ -3,6 +3,7 @@ import { Dimensions, FlatList, Image, ScrollView, StyleSheet, Text, TouchableOpa
 import type { ListRenderItem } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
+import TrackingCalendar from '../tracking/components/TrackingCalendar';
 
 const { width } = Dimensions.get('window');
 
@@ -58,8 +59,8 @@ const slides: Slide[] = [
 export default function OnboardingScreen({ navigation }: OnboardingProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
   const [cycleRegular, setCycleRegular] = useState<string | null>(null);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const flatListRef = useRef<FlatList<Slide>>(null);
@@ -107,14 +108,6 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
     navigation.navigate('login');
   };
 
-  const getDaysInMonth = (date: Date) => {
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    return { firstDay, daysInMonth };
-  };
-
   const changeMonth = (direction: number) => {
     const newDate = new Date(currentMonth);
     newDate.setMonth(newDate.getMonth() + direction);
@@ -151,7 +144,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
             onPress={() => setSelectedGoal('period')}
           >
             <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Track my{"\n"}Period</Text>
-            <Image source={require('../../../assets/callender.png')} style={styles.goalCardImage} />
+            <Ionicons name="calendar-outline" size={50} color="#E63946" />
           </TouchableOpacity>
           
           <TouchableOpacity 
@@ -200,50 +193,25 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
       ) : item.id === '4' ? (
         <View style={styles.dueDateContainer}>
           <Text style={styles.dueDateTitle}>When was your last period?</Text>
-          
+
+          <View style={styles.monthHeader}>
+            <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(-1)}>
+              <Ionicons name="chevron-back" size={24} color="#1A1A1A" />
+            </TouchableOpacity>
+            <Text style={styles.monthText}>{currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</Text>
+            <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(1)}>
+              <Ionicons name="chevron-forward" size={24} color="#1A1A1A" />
+            </TouchableOpacity>
+          </View>
+
           <View style={styles.calendar}>
-            <View style={styles.calendarHeader}>
-              <TouchableOpacity onPress={() => changeMonth(-1)}>
-                <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
-              </TouchableOpacity>
-              <Text style={styles.calendarMonth}>
-                {currentMonth.toLocaleDateString('en-US', { month: 'long' })}
-              </Text>
-              <TouchableOpacity onPress={() => changeMonth(1)}>
-                <Ionicons name="chevron-forward" size={24} color="#FFFFFF" />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.calendarDays}>
-              {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day) => (
-                <Text key={day} style={styles.dayLabel}>{day}</Text>
-              ))}
-            </View>
-
-            <View style={styles.calendarGrid}>
-              {Array.from({ length: getDaysInMonth(currentMonth).firstDay }).map((_, i) => (
-                <View key={`empty-${i}`} style={styles.calendarDay} />
-              ))}
-              {Array.from({ length: getDaysInMonth(currentMonth).daysInMonth }).map((_, i) => {
-                const day = i + 1;
-                const date = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
-                const isSelected = selectedDate && (
-                  date.toDateString() === selectedDate.toDateString() ||
-                  (date > selectedDate && date <= new Date(selectedDate.getTime() + 4 * 24 * 60 * 60 * 1000))
-                );
-                return (
-                  <TouchableOpacity
-                    key={day}
-                    style={styles.calendarDay}
-                    onPress={() => setSelectedDate(date)}
-                  >
-                    <View style={[styles.dayCircle, isSelected && styles.dayCircleSelected]}>
-                      <Text style={[styles.dayText, isSelected && styles.dayTextSelected]}>{day}</Text>
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
+            <TrackingCalendar
+              selectedDate={selectedDate}
+              onDateSelect={setSelectedDate}
+              currentMonth={currentMonth}
+              selectionRangeDays={5}
+              showLegend={false}
+            />
           </View>
           
           <TouchableOpacity style={styles.notSureButton}>
@@ -258,7 +226,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
           </Text>
           
           <View style={styles.cycleImageContainer}>
-            <Image source={require('../../../assets/cycle-regular.jpg')} style={styles.cycleImage} resizeMode="contain" />
+            <Image source={require('../../../assets/cycle.png')} style={styles.cycleImage} resizeMode="contain" />
           </View>
           
           <View style={styles.cycleButtons}>
@@ -467,67 +435,23 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   calendar: {
-    backgroundColor: '#2C2E3E',
-    borderRadius: 20,
-    padding: 20,
+    borderRadius: 16,
     flex: 1,
     marginBottom: 16,
   },
-  calendarHeader: {
+  monthHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 24,
-  },
-  calendarMonth: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  calendarDays: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
     marginBottom: 16,
   },
-  dayLabel: {
-    fontSize: 11,
-    color: '#8B8D9B',
-    flex: 1,
-    textAlign: 'center',
+  navButton: {
+    padding: 8,
+  },
+  monthText: {
+    fontSize: 18,
     fontWeight: '600',
-  },
-  calendarGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    flex: 1,
-  },
-  calendarDay: {
-    width: '14.28%',
-    aspectRatio: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  dayCircle: {
-    width: '85%',
-    aspectRatio: 1,
-    borderRadius: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: '#4A4C5E',
-  },
-  dayCircleSelected: {
-    backgroundColor: '#FF4D6D',
-    borderColor: '#FF4D6D',
-  },
-  dayText: {
-    fontSize: 14,
-    color: '#FFFFFF',
-    fontWeight: '500',
-  },
-  dayTextSelected: {
-    color: '#FFFFFF',
-    fontWeight: '700',
+    color: '#1A1A1A',
   },
   dueDateTitle: {
     fontSize: 24,
@@ -577,7 +501,7 @@ const styles = StyleSheet.create({
   notSureText: {
     fontSize: 16,
     color: '#64748B',
-    textDecoration: 'underline',
+    textDecorationLine: 'underline',
   },
   cycleContainer: {
     flex: 1,
