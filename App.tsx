@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -16,6 +16,8 @@ import SettingsScreen from './src/features/profile/SettingsScreen';
 import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
 import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
+import CycleSettingsScreen from './src/features/tracking/CycleSettingsScreen';
+import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 
 export default function App() {
@@ -78,6 +80,8 @@ export default function App() {
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
       case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
       case 'CycleHistory': return <CycleHistoryScreen navigation={navigation} />;
+      case 'CycleSettings': return <CycleSettingsScreen navigation={navigation} />;
+      case 'ManageProfiles': return <ManageProfilesScreen navigation={navigation} />;
       default: return <OnboardingScreen navigation={navigation} />;
     }
   };
@@ -90,18 +94,23 @@ export default function App() {
           <View style={styles.bottomNav}>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
               <Ionicons name="home" size={24} color={currentScreen === 'today' ? '#E63946' : '#6C757D'} />
+              <Text style={[styles.navLabel, currentScreen === 'today' && styles.navLabelActive]}>Home</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('tracking')}>
               <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : '#6C757D'} />
+              <Text style={[styles.navLabel, currentScreen === 'tracking' && styles.navLabelActive]}>Tracking</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
               <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : '#6C757D'} />
+              <Text style={[styles.navLabel, currentScreen === 'ai' && styles.navLabelActive]}>AI</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
               <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : '#6C757D'} />
+              <Text style={[styles.navLabel, currentScreen === 'telemedicine' && styles.navLabelActive]}>Doctor</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('settings')}>
               <Ionicons name="settings" size={24} color={currentScreen === 'settings' ? '#6C757D' : '#6C757D'} />
+              <Text style={styles.navLabel}>Settings</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -122,4 +131,6 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   navItem: { flex: 1, alignItems: 'center', paddingVertical: 8 },
+  navLabel: { fontSize: 11, color: '#6C757D', marginTop: 4 },
+  navLabelActive: { color: '#E63946', fontWeight: '600' },
 });
