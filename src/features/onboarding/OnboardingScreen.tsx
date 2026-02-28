@@ -84,6 +84,15 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
   const handleNext = async () => {
     if (isLastSlide) {
       await AsyncStorage.setItem('hasCompletedOnboarding', 'true');
+      
+      // Save the selected date from onboarding
+      const formattedDate = `${selectedDate.getDate()}/${selectedDate.getMonth() + 1}/${selectedDate.getFullYear()}`;
+      await AsyncStorage.setItem('cycleData', JSON.stringify({
+        lastPeriodDate: formattedDate,
+        cycleLength: 28,
+        periodLength: 5
+      }));
+      
       navigation.setAuth(true);
       navigation.navigate('today');
       return;
@@ -136,41 +145,47 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
           </View>
         </View>
       ) : item.id === '2' ? (
-        <View style={styles.goalContainer}>
-          <Text style={styles.goalTitle}>What brings you to FertiTerra?</Text>
-          
-          <TouchableOpacity 
-            style={[styles.goalCard2, selectedGoal === 'period' && styles.goalCardSelected]}
-            onPress={() => setSelectedGoal('period')}
-          >
-            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Track my{"\n"}Period</Text>
-            <Ionicons name="calendar-outline" size={50} color="#E63946" />
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.goalCard2, selectedGoal === 'conceive' && styles.goalCardSelected]}
-            onPress={() => setSelectedGoal('conceive')}
-          >
-            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Try to{"\n"}Conceive</Text>
-            <Image source={require('../../../assets/pregnancy-test.png')} style={styles.goalCardImage} />
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.goalCard2, selectedGoal === 'doctors' && styles.goalCardSelected]}
-            onPress={() => setSelectedGoal('doctors')}
-          >
-            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Talk to{"\n"}Doctors</Text>
-            <Image source={require('../../../assets/doctor.png')} style={styles.goalCardImage} />
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.goalCard2, selectedGoal === 'ai' && styles.goalCardSelected]}
-            onPress={() => setSelectedGoal('ai')}
-          >
-            <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Ask{"\n"}AI</Text>
-            <Image source={require('../../../assets/blogger.png')} style={styles.goalCardImage} />
-          </TouchableOpacity>
-        </View>
+        <ScrollView
+          style={styles.slideScroll}
+          contentContainerStyle={styles.slideScrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.goalContainer}>
+            <Text style={styles.goalTitle}>What brings you to FertiTerra?</Text>
+            
+            <TouchableOpacity 
+              style={[styles.goalCard2, selectedGoal === 'period' && styles.goalCardSelected]}
+              onPress={() => setSelectedGoal('period')}
+            >
+              <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Track my{"\n"}Period</Text>
+              <Ionicons name="calendar-outline" size={50} color="#E63946" />
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[styles.goalCard2, selectedGoal === 'conceive' && styles.goalCardSelected]}
+              onPress={() => setSelectedGoal('conceive')}
+            >
+              <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Try to{"\n"}Conceive</Text>
+              <Image source={require('../../../assets/pregnancy-test.png')} style={styles.goalCardImage} />
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[styles.goalCard2, selectedGoal === 'doctors' && styles.goalCardSelected]}
+              onPress={() => setSelectedGoal('doctors')}
+            >
+              <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Talk to{"\n"}Doctors</Text>
+              <Image source={require('../../../assets/doctor.png')} style={styles.goalCardImage} />
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[styles.goalCard2, selectedGoal === 'ai' && styles.goalCardSelected]}
+              onPress={() => setSelectedGoal('ai')}
+            >
+              <Text style={[styles.goalCardText, { color: '#1A1A1A' }]}>Ask{"\n"}AI</Text>
+              <Image source={require('../../../assets/blogger.png')} style={styles.goalCardImage} />
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
       ) : item.id === '3' ? (
         <View style={styles.birthYearContainer}>
           <Text style={styles.birthYearTitle}>What year were you born?</Text>
@@ -191,64 +206,76 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
           </ScrollView>
         </View>
       ) : item.id === '4' ? (
-        <View style={styles.dueDateContainer}>
-          <Text style={styles.dueDateTitle}>When was your last period?</Text>
+        <ScrollView
+          style={styles.slideScroll}
+          contentContainerStyle={styles.slideScrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.dueDateContainer}>
+            <Text style={styles.dueDateTitle}>When was your last period?</Text>
 
-          <View style={styles.monthHeader}>
-            <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(-1)}>
-              <Ionicons name="chevron-back" size={24} color="#1A1A1A" />
-            </TouchableOpacity>
-            <Text style={styles.monthText}>{currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</Text>
-            <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(1)}>
-              <Ionicons name="chevron-forward" size={24} color="#1A1A1A" />
-            </TouchableOpacity>
-          </View>
+            <View style={styles.monthHeader}>
+              <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(-1)}>
+                <Ionicons name="chevron-back" size={24} color="#1A1A1A" />
+              </TouchableOpacity>
+              <Text style={styles.monthText}>{currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</Text>
+              <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(1)}>
+                <Ionicons name="chevron-forward" size={24} color="#1A1A1A" />
+              </TouchableOpacity>
+            </View>
 
-          <View style={styles.calendar}>
-            <TrackingCalendar
-              selectedDate={selectedDate}
-              onDateSelect={setSelectedDate}
-              currentMonth={currentMonth}
-              selectionRangeDays={5}
-              showLegend={false}
-            />
-          </View>
-          
-          <TouchableOpacity style={styles.notSureButton}>
-            <Text style={styles.notSureText}>Not sure yet</Text>
-          </TouchableOpacity>
-        </View>
-      ) : item.id === '5' ? (
-        <View style={styles.cycleContainer}>
-          <Text style={styles.cycleTitle}>Is your cycle usually regular?</Text>
-          <Text style={styles.cycleDescription}>
-            A regular cycle usually varies by fewer than 7 days.
-          </Text>
-          
-          <View style={styles.cycleImageContainer}>
-            <Image source={require('../../../assets/cycle.png')} style={styles.cycleImage} resizeMode="contain" />
-          </View>
-          
-          <View style={styles.cycleButtons}>
-            <TouchableOpacity 
-              style={[styles.cycleButton, cycleRegular === 'yes' && styles.cycleButtonSelected]}
-              onPress={() => setCycleRegular('yes')}
-            >
-              <Text style={styles.cycleButtonText}>Yes</Text>
-            </TouchableOpacity>
+            <View style={styles.calendar}>
+              <TrackingCalendar
+                selectedDate={selectedDate}
+                onDateSelect={setSelectedDate}
+                currentMonth={currentMonth}
+                selectionRangeDays={5}
+                showLegend={false}
+              />
+            </View>
             
-            <TouchableOpacity 
-              style={[styles.cycleButton, cycleRegular === 'no' && styles.cycleButtonSelected]}
-              onPress={() => setCycleRegular('no')}
-            >
-              <Text style={styles.cycleButtonText}>No</Text>
+            <TouchableOpacity style={styles.notSureButton}>
+              <Text style={styles.notSureText}>Not sure yet</Text>
             </TouchableOpacity>
           </View>
-          
-          <TouchableOpacity style={styles.notSureButton}>
-            <Text style={styles.notSureText}>Not sure yet</Text>
-          </TouchableOpacity>
-        </View>
+        </ScrollView>
+      ) : item.id === '5' ? (
+        <ScrollView
+          style={styles.slideScroll}
+          contentContainerStyle={styles.slideScrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.cycleContainer}>
+            <Text style={styles.cycleTitle}>Is your cycle usually regular?</Text>
+            <Text style={styles.cycleDescription}>
+              A regular cycle usually varies by fewer than 7 days.
+            </Text>
+            
+            <View style={styles.cycleImageContainer}>
+              <Image source={require('../../../assets/cycle.png')} style={styles.cycleImage} resizeMode="contain" />
+            </View>
+            
+            <View style={styles.cycleButtons}>
+              <TouchableOpacity 
+                style={[styles.cycleButton, cycleRegular === 'yes' && styles.cycleButtonSelected]}
+                onPress={() => setCycleRegular('yes')}
+              >
+                <Text style={styles.cycleButtonText}>Yes</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity 
+                style={[styles.cycleButton, cycleRegular === 'no' && styles.cycleButtonSelected]}
+                onPress={() => setCycleRegular('no')}
+              >
+                <Text style={styles.cycleButtonText}>No</Text>
+              </TouchableOpacity>
+            </View>
+            
+            <TouchableOpacity style={styles.notSureButton}>
+              <Text style={styles.notSureText}>Not sure yet</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
       ) : item.emoji ? (
         <>
           <View style={[styles.visualCard, { borderColor: item.accent }]}>
@@ -292,6 +319,7 @@ export default function OnboardingScreen({ navigation }: OnboardingProps) {
         showsHorizontalScrollIndicator={false}
         onViewableItemsChanged={onViewableItemsChanged}
         viewabilityConfig={viewabilityConfig}
+        style={styles.flatList}
       />
 
       <View style={styles.footer}>
@@ -321,6 +349,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 32,
+  },
+  flatList: {
+    flex: 1,
+  },
+  slideScroll: {
+    width: '100%',
+  },
+  slideScrollContent: {
+    paddingBottom: 24,
   },
   visualCard: {
     width: 132,
@@ -625,7 +662,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     paddingHorizontal: 8,
   },
-  footer: { paddingHorizontal: 24, paddingBottom: 40 },
+  footer: { paddingHorizontal: 24, paddingBottom: 40, paddingTop: 8, backgroundColor: '#FFFFFF' },
   pagination: {
     flexDirection: 'row',
     justifyContent: 'center',

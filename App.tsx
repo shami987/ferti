@@ -102,6 +102,7 @@ function AppContent() {
       {renderScreen()}
       {showBottomNav && (
         <View style={[styles.bottomNav, { backgroundColor: colors.card, borderTopColor: colors.border }]}>
+          <View style={[styles.navPadding, { backgroundColor: colors.background }]} />
           <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
             <Ionicons name="home" size={24} color={currentScreen === 'today' ? '#E63946' : colors.textSecondary} />
             <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'today' && styles.navLabelActive]}>Home</Text>
@@ -137,7 +138,14 @@ const styles = StyleSheet.create({
     borderTopColor: '#E5E5E5',
     paddingBottom: 8,
     paddingTop: 6,
-    marginBottom: 24,
+  },
+  navPadding: {
+    position: 'absolute',
+    bottom: -24,
+    left: 0,
+    right: 0,
+    height: 24,
+    backgroundColor: '#F8F9FA',
   },
   navItem: { flex: 1, alignItems: 'center', paddingVertical: 8 },
   navLabel: { fontSize: 11, color: '#6C757D', marginTop: 4 },
