@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
 import SplashScreen from './src/features/onboarding/SplashScreen';
 import OnboardingScreen from './src/features/onboarding/OnboardingScreen';
 import LoginScreen from './src/features/auth/LoginScreen';
@@ -21,6 +22,17 @@ import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 
 export default function App() {
+  return (
+    <ThemeProvider>
+      <SafeAreaProvider>
+        <AppContent />
+      </SafeAreaProvider>
+    </ThemeProvider>
+  );
+}
+
+function AppContent() {
+  const { colors } = useTheme();
   const [currentScreen, setCurrentScreen] = useState('splash');
   const [activeTab, setActiveTab] = useState('today');
   const [history, setHistory] = useState<string[]>([]);
@@ -34,7 +46,6 @@ export default function App() {
     const hasCompleted = await AsyncStorage.getItem('hasCompletedOnboarding');
     if (hasCompleted === 'true') {
       setIsAuthenticated(true);
-      // Skip onboarding but still show splash, then go to today
       setTimeout(() => {
         setCurrentScreen('today');
       }, 3000);
@@ -87,35 +98,33 @@ export default function App() {
   };
 
   return (
-    <SafeAreaProvider>
-      <View style={styles.container}>
-        {renderScreen()}
-        {showBottomNav && (
-          <View style={styles.bottomNav}>
-            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
-              <Ionicons name="home" size={24} color={currentScreen === 'today' ? '#E63946' : '#6C757D'} />
-              <Text style={[styles.navLabel, currentScreen === 'today' && styles.navLabelActive]}>Home</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('tracking')}>
-              <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : '#6C757D'} />
-              <Text style={[styles.navLabel, currentScreen === 'tracking' && styles.navLabelActive]}>Tracking</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
-              <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : '#6C757D'} />
-              <Text style={[styles.navLabel, currentScreen === 'ai' && styles.navLabelActive]}>AI</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
-              <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : '#6C757D'} />
-              <Text style={[styles.navLabel, currentScreen === 'telemedicine' && styles.navLabelActive]}>Doctor</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('settings')}>
-              <Ionicons name="settings" size={24} color={currentScreen === 'settings' ? '#6C757D' : '#6C757D'} />
-              <Text style={styles.navLabel}>Settings</Text>
-            </TouchableOpacity>
-          </View>
-        )}
-      </View>
-    </SafeAreaProvider>
+    <View style={styles.container}>
+      {renderScreen()}
+      {showBottomNav && (
+        <View style={[styles.bottomNav, { backgroundColor: colors.card, borderTopColor: colors.border }]}>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
+            <Ionicons name="home" size={24} color={currentScreen === 'today' ? '#E63946' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'today' && styles.navLabelActive]}>Home</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('tracking')}>
+            <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'tracking' && styles.navLabelActive]}>Tracking</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
+            <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'ai' && styles.navLabelActive]}>AI</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
+            <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'telemedicine' && styles.navLabelActive]}>Doctor</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('settings')}>
+            <Ionicons name="settings" size={24} color={colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }]}>Settings</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
   );
 }
 

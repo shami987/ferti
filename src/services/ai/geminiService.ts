@@ -54,11 +54,24 @@ export interface Message {
 
 export const sendMessageToGemini = async (message: string, conversationHistory: Message[] = []): Promise<string> => {
   try {
-    cachedGeminiApiUrl = null; // Clear cache to use new API key
+    cachedGeminiApiUrl = null;
     
+    const systemPrompt = `You are FertiTerra AI, a fertility and reproductive health assistant. 
+
+You ONLY answer questions about:
+- Fertility and conception
+- Menstrual cycles and ovulation
+- Pregnancy planning and health
+- Reproductive health
+- Women's health related to fertility
+
+For ANY other topics (politics, general knowledge, entertainment, etc.), politely say: "I'm specialized in fertility and reproductive health. Please ask me questions related to these topics."
+
+Keep answers concise, supportive, and medically accurate.`;
+
     const prompt = conversationHistory.length > 0
-      ? conversationHistory.map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join('\n') + `\nUser: ${message}`
-      : `You are a helpful AI assistant. Answer the user's question clearly and directly.\n\nUser: ${message}`;
+      ? `${systemPrompt}\n\n` + conversationHistory.map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join('\n') + `\nUser: ${message}`
+      : `${systemPrompt}\n\nUser: ${message}`;
 
     const apiUrl = await resolveGeminiApiUrl();
     const response = await fetch(`${apiUrl}?key=${GEMINI_API_KEY}`, {
@@ -66,7 +79,7 @@ export const sendMessageToGemini = async (message: string, conversationHistory: 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 500 }
+        generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
       })
     });
 

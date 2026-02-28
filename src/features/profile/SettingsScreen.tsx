@@ -1,9 +1,12 @@
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export default function SettingsScreen({ navigation }: any) {
+  const { isDark, toggleTheme, colors } = useTheme();
+  
   const handleLogout = async () => {
     await AsyncStorage.removeItem('hasCompletedOnboarding');
     navigation.setAuth(false);
@@ -11,99 +14,99 @@ export default function SettingsScreen({ navigation }: any) {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Settings</Text>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.header, { backgroundColor: colors.card }]}>
+        <Text style={[styles.title, { color: colors.text }]}>Settings</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Account</Text>
+        <View style={[styles.section, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Account</Text>
           
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('settings')}>
             <Ionicons name="person-outline" size={22} color="#E63946" />
-            <Text style={styles.menuText}>Profile</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>Profile</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('settings')}>
             <Ionicons name="notifications-outline" size={22} color="#E63946" />
-            <Text style={styles.menuText}>Notifications</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>Notifications</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Tracking</Text>
+        <View style={[styles.section, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Tracking</Text>
           
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('tracking')}>
             <Ionicons name="calendar-outline" size={22} color="#2A9D8F" />
-            <Text style={styles.menuText}>Cycle Tracking</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>Cycle Tracking</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('DailyLog')}>
             <Ionicons name="create-outline" size={22} color="#2A9D8F" />
-            <Text style={styles.menuText}>Daily Log</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>Daily Log</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('CycleHistory')}>
             <Ionicons name="stats-chart-outline" size={22} color="#2A9D8F" />
-            <Text style={styles.menuText}>Cycle History</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>Cycle History</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Health Services</Text>
+        <View style={[styles.section, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Health Services</Text>
           
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('ai')}>
             <Ionicons name="sparkles-outline" size={22} color="#9D4EDD" />
-            <Text style={styles.menuText}>AI Assistant</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>AI Assistant</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('telemedicine')}>
             <Ionicons name="videocam-outline" size={22} color="#9D4EDD" />
-            <Text style={styles.menuText}>Telemedicine</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Text style={[styles.menuText, { color: colors.text }]}>Telemedicine</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Preferences</Text>
+        <View style={[styles.section, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Preferences</Text>
+          
+          <View style={styles.menuItem}>
+            <Ionicons name={isDark ? "moon" : "moon-outline"} size={22} color={colors.textSecondary} />
+            <Text style={[styles.menuText, { color: colors.text }]}>Dark Mode</Text>
+            <Switch value={isDark} onValueChange={toggleTheme} trackColor={{ false: '#E5E5E5', true: '#2A9D8F' }} thumbColor="#FFFFFF" />
+          </View>
+
+          <TouchableOpacity style={styles.menuItem}>
+            <Ionicons name="language-outline" size={22} color={colors.textSecondary} />
+            <Text style={[styles.menuText, { color: colors.text }]}>Language</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
+
+        <View style={[styles.section, { backgroundColor: colors.card }]}>
+          <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Support</Text>
           
           <TouchableOpacity style={styles.menuItem}>
-            <Ionicons name="moon-outline" size={22} color="#6C757D" />
-            <Text style={styles.menuText}>Dark Mode</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Ionicons name="help-circle-outline" size={22} color={colors.textSecondary} />
+            <Text style={[styles.menuText, { color: colors.text }]}>Help Center</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem}>
-            <Ionicons name="language-outline" size={22} color="#6C757D" />
-            <Text style={styles.menuText}>Language</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
+            <Ionicons name="shield-checkmark-outline" size={22} color={colors.textSecondary} />
+            <Text style={[styles.menuText, { color: colors.text }]}>Privacy Policy</Text>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Support</Text>
-          
-          <TouchableOpacity style={styles.menuItem}>
-            <Ionicons name="help-circle-outline" size={22} color="#6C757D" />
-            <Text style={styles.menuText}>Help Center</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.menuItem}>
-            <Ionicons name="shield-checkmark-outline" size={22} color="#6C757D" />
-            <Text style={styles.menuText}>Privacy Policy</Text>
-            <Ionicons name="chevron-forward" size={20} color="#6C757D" />
-          </TouchableOpacity>
-        </View>
-
-        <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+        <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.card }]} onPress={handleLogout}>
           <Text style={styles.logoutText}>Log Out</Text>
         </TouchableOpacity>
       </ScrollView>
