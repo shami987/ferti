@@ -1,9 +1,10 @@
-const GEMINI_API_KEY = 'AIzaSyC2ly9-bowEaLt7Uy4j1ShrFf9B9nV8mt4';
+const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY || '';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com';
 
 let cachedGeminiApiUrl: string | null = null;
 
 const preferredModelOrder = [
+  'models/gemini-2.5-flash',
   'models/gemini-2.0-flash',
   'models/gemini-2.0-flash-lite',
   'models/gemini-1.5-flash',
@@ -53,11 +54,24 @@ export interface Message {
 
 export const sendMessageToGemini = async (message: string, conversationHistory: Message[] = []): Promise<string> => {
   try {
-    cachedGeminiApiUrl = null; // Clear cache to use new API key
+    cachedGeminiApiUrl = null;
     
+    const systemPrompt = `You are FertiTerra AI, a fertility and reproductive health assistant. 
+
+You ONLY answer questions about:
+- Fertility and conception
+- Menstrual cycles and ovulation
+- Pregnancy planning and health
+- Reproductive health
+- Women's health related to fertility
+
+For ANY other topics (politics, general knowledge, entertainment, etc.), politely say: "I'm specialized in fertility and reproductive health. Please ask me questions related to these topics."
+
+Keep answers concise, supportive, and medically accurate.`;
+
     const prompt = conversationHistory.length > 0
-      ? conversationHistory.map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join('\n') + `\nUser: ${message}`
-      : `You are a helpful fertility and women's health assistant. Answer questions about menstrual cycles, fertility, pregnancy, and women's health.\n\nUser: ${message}`;
+      ? `${systemPrompt}\n\n` + conversationHistory.map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join('\n') + `\nUser: ${message}`
+      : `${systemPrompt}\n\nUser: ${message}`;
 
     const apiUrl = await resolveGeminiApiUrl();
     const response = await fetch(`${apiUrl}?key=${GEMINI_API_KEY}`, {
@@ -65,7 +79,7 @@ export const sendMessageToGemini = async (message: string, conversationHistory: 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 500 }
+        generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
       })
     });
 

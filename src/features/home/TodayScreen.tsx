@@ -1,20 +1,22 @@
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, TextInput, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export default function TodayScreen({ navigation }: any) {
+  const { colors } = useTheme();
+  
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <View style={styles.header}>
+        <View style={[styles.header, { backgroundColor: colors.card }]}>
           <View style={styles.headerLeft}>
             <View style={styles.avatar}>
               <Ionicons name="person" size={24} color="#FFFFFF" />
             </View>
             <View>
-              <Text style={styles.greeting}>Hey, Ornella!</Text>
-              <Text style={styles.subtitle}>Track your fertility journey</Text>
+              <Text style={[styles.greeting, { color: colors.text }]}>Hey, Ornella!</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Track your fertility journey</Text>
             </View>
           </View>
           <TouchableOpacity style={styles.notificationBtn}>
@@ -23,7 +25,6 @@ export default function TodayScreen({ navigation }: any) {
           </TouchableOpacity>
         </View>
 
-        {/* Hero Card */}
         <View style={styles.heroCard}>
           <View style={styles.heroContent}>
             <Text style={styles.heroTitle}>Your fertility is{' \n'}important</Text>
@@ -37,69 +38,65 @@ export default function TodayScreen({ navigation }: any) {
           </View>
         </View>
 
-        {/* Quick Services */}
-        <View style={styles.servicesContainer}>
+        <View style={[styles.servicesContainer, { backgroundColor: colors.card }]}>
           <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('tracking')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#E8F5F3' }]}>
               <MaterialCommunityIcons name="calendar-heart" size={28} color="#2A9D8F" />
             </View>
-            <Text style={styles.serviceText}>Cycle</Text>
+            <Text style={[styles.serviceText, { color: colors.text }]}>Cycle</Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('tracking')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#FFE8EA' }]}>
               <MaterialCommunityIcons name="heart-pulse" size={28} color="#E63946" />
             </View>
-            <Text style={styles.serviceText}>Ovulation</Text>
+            <Text style={[styles.serviceText, { color: colors.text }]}>Ovulation</Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('DailyLog')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#FFF4E6' }]}>
               <Ionicons name="fitness" size={28} color="#F4A261" />
             </View>
-            <Text style={styles.serviceText}>Symptoms</Text>
+            <Text style={[styles.serviceText, { color: colors.text }]}>Symptoms</Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.serviceCard} onPress={() => navigation.navigate('settings')}>
             <View style={[styles.serviceIcon, { backgroundColor: '#F0E6FF' }]}>
               <Ionicons name="ellipsis-horizontal" size={28} color="#9D4EDD" />
             </View>
-            <Text style={styles.serviceText}>More</Text>
+            <Text style={[styles.serviceText, { color: colors.text }]}>More</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Search Bar */}
-        <View style={styles.searchContainer}>
-          <Ionicons name="search" size={20} color="#6C757D" />
+        <View style={[styles.searchContainer, { backgroundColor: colors.card }]}>
+          <Ionicons name="search" size={20} color={colors.textSecondary} />
           <TextInput 
-            style={styles.searchInput} 
+            style={[styles.searchInput, { color: colors.text }]} 
             placeholder="Looking for health service?"
             placeholderTextColor="#B0B0B0"
           />
           <TouchableOpacity>
-            <Ionicons name="options" size={20} color="#6C757D" />
+            <Ionicons name="options" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
 
-        {/* Featured Section */}
         <View style={styles.featuredHeader}>
-          <Text style={styles.featuredTitle}>Featured Service</Text>
+          <Text style={[styles.featuredTitle, { color: colors.text }]}>Featured Service</Text>
         </View>
 
-        {/* Featured Cards */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.featuredScroll}>
-          <View style={styles.featuredCard}>
+          <View style={[styles.featuredCard, { backgroundColor: colors.card }]}>
             <Image 
               source={require('../../../assets/doctor1.webp')}
               style={styles.featuredImage}
               resizeMode="cover"
             />
             <View style={styles.featuredInfo}>
-              <Text style={styles.doctorName}>Dr. Cephas</Text>
-              <Text style={styles.doctorSpecialty}>Fertility Specialist{' \n'}and Gynecologist</Text>
+              <Text style={[styles.doctorName, { color: colors.text }]}>Dr. Cephas</Text>
+              <Text style={[styles.doctorSpecialty, { color: colors.textSecondary }]}>Fertility Specialist{' \n'}and Gynecologist</Text>
               <View style={styles.ratingRow}>
                 <Ionicons name="star" size={14} color="#F4A261" />
-                <Text style={styles.rating}>4.7</Text>
+                <Text style={[styles.rating, { color: colors.text }]}>4.7</Text>
               </View>
               <View style={styles.statusBadge}>
                 <Text style={styles.statusText}>Available</Text>
@@ -111,18 +108,18 @@ export default function TodayScreen({ navigation }: any) {
             </View>
           </View>
 
-          <View style={styles.featuredCard}>
+          <View style={[styles.featuredCard, { backgroundColor: colors.card }]}>
             <Image 
               source={require('../../../assets/doctor2.jpeg')}
               style={styles.featuredImage}
               resizeMode="cover"
             />
             <View style={styles.featuredInfo}>
-              <Text style={styles.doctorName}>Dr. Mizero Aime</Text>
-              <Text style={styles.doctorSpecialty}>Reproductive{' \n'}Endocrinologist</Text>
+              <Text style={[styles.doctorName, { color: colors.text }]}>Dr. Mizero Aime</Text>
+              <Text style={[styles.doctorSpecialty, { color: colors.textSecondary }]}>Reproductive{' \n'}Endocrinologist</Text>
               <View style={styles.ratingRow}>
                 <Ionicons name="star" size={14} color="#F4A261" />
-                <Text style={styles.rating}>4.8</Text>
+                <Text style={[styles.rating, { color: colors.text }]}>4.8</Text>
               </View>
               <View style={styles.statusBadge}>
                 <Text style={styles.statusText}>Available</Text>
@@ -135,67 +132,66 @@ export default function TodayScreen({ navigation }: any) {
           </View>
         </ScrollView>
 
-        {/* App Features Section */}
         <View style={styles.featuresSection}>
-          <Text style={styles.featuresTitle}>What You Can Do</Text>
+          <Text style={[styles.featuresTitle, { color: colors.text }]}>What You Can Do</Text>
           
-          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('tracking')}>
-            <View style={styles.featureIcon}>
+          <TouchableOpacity style={[styles.featureCard, { backgroundColor: colors.card }]} onPress={() => navigation.navigate('tracking')}>
+            <View style={[styles.featureIcon, { backgroundColor: colors.inputBg }]}>
               <Ionicons name="calendar-outline" size={28} color="#E63946" />
             </View>
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Track Your Cycle</Text>
-              <Text style={styles.featureText}>Monitor periods, ovulation, and fertility windows with accurate predictions</Text>
+              <Text style={[styles.featureTitle, { color: colors.text }]}>Track Your Cycle</Text>
+              <Text style={[styles.featureText, { color: colors.textSecondary }]}>Monitor periods, ovulation, and fertility windows with accurate predictions</Text>
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('DailyLog')}>
-            <View style={styles.featureIcon}>
+          <TouchableOpacity style={[styles.featureCard, { backgroundColor: colors.card }]} onPress={() => navigation.navigate('DailyLog')}>
+            <View style={[styles.featureIcon, { backgroundColor: colors.inputBg }]}>
               <Ionicons name="fitness-outline" size={28} color="#E63946" />
             </View>
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Log Symptoms</Text>
-              <Text style={styles.featureText}>Track mood, temperature, sleep, and other health metrics daily</Text>
+              <Text style={[styles.featureTitle, { color: colors.text }]}>Log Symptoms</Text>
+              <Text style={[styles.featureText, { color: colors.textSecondary }]}>Track mood, temperature, sleep, and other health metrics daily</Text>
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('ai')}>
-            <View style={styles.featureIcon}>
+          <TouchableOpacity style={[styles.featureCard, { backgroundColor: colors.card }]} onPress={() => navigation.navigate('ai')}>
+            <View style={[styles.featureIcon, { backgroundColor: colors.inputBg }]}>
               <Ionicons name="sparkles-outline" size={28} color="#2A9D8F" />
             </View>
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>AI Assistant</Text>
-              <Text style={styles.featureText}>Get instant answers to fertility questions and personalized insights</Text>
+              <Text style={[styles.featureTitle, { color: colors.text }]}>AI Assistant</Text>
+              <Text style={[styles.featureText, { color: colors.textSecondary }]}>Get instant answers to fertility questions and personalized insights</Text>
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('telemedicine')}>
-            <View style={styles.featureIcon}>
+          <TouchableOpacity style={[styles.featureCard, { backgroundColor: colors.card }]} onPress={() => navigation.navigate('telemedicine')}>
+            <View style={[styles.featureIcon, { backgroundColor: colors.inputBg }]}>
               <Ionicons name="videocam-outline" size={28} color="#2A9D8F" />
             </View>
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Consult Doctors</Text>
-              <Text style={styles.featureText}>Video consultations with fertility specialists and gynecologists</Text>
+              <Text style={[styles.featureTitle, { color: colors.text }]}>Consult Doctors</Text>
+              <Text style={[styles.featureText, { color: colors.textSecondary }]}>Video consultations with fertility specialists and gynecologists</Text>
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('tracking')}>
-            <View style={styles.featureIcon}>
+          <TouchableOpacity style={[styles.featureCard, { backgroundColor: colors.card }]} onPress={() => navigation.navigate('tracking')}>
+            <View style={[styles.featureIcon, { backgroundColor: colors.inputBg }]}>
               <Ionicons name="people-outline" size={28} color="#9D4EDD" />
             </View>
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Partner Mode</Text>
-              <Text style={styles.featureText}>Share cycle information with your partner for better planning</Text>
+              <Text style={[styles.featureTitle, { color: colors.text }]}>Partner Mode</Text>
+              <Text style={[styles.featureText, { color: colors.textSecondary }]}>Share cycle information with your partner for better planning</Text>
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.featureCard} onPress={() => navigation.navigate('CycleHistory')}>
-            <View style={styles.featureIcon}>
+          <TouchableOpacity style={[styles.featureCard, { backgroundColor: colors.card }]} onPress={() => navigation.navigate('CycleHistory')}>
+            <View style={[styles.featureIcon, { backgroundColor: colors.inputBg }]}>
               <Ionicons name="analytics-outline" size={28} color="#F4A261" />
             </View>
             <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Insights & Reports</Text>
-              <Text style={styles.featureText}>View cycle patterns, trends, and detailed health analytics</Text>
+              <Text style={[styles.featureTitle, { color: colors.text }]}>Insights & Reports</Text>
+              <Text style={[styles.featureText, { color: colors.textSecondary }]}>View cycle patterns, trends, and detailed health analytics</Text>
             </View>
           </TouchableOpacity>
         </View>

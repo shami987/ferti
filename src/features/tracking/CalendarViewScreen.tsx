@@ -1,24 +1,70 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import TrackingCalendar from './components/TrackingCalendar';
 
 export default function CalendarViewScreen({ navigation }: any) {
   const [selectedDate, setSelectedDate] = useState(new Date().getDate());
+  const [cycleData, setCycleData] = useState<Record<number, { period?: boolean; fertile?: boolean; logged?: boolean }>>({});
+  const [currentMonth, setCurrentMonth] = useState(new Date());
 
-  const cycleData: Record<number, { period?: boolean; fertile?: boolean; logged?: boolean }> = {
-    5: { period: true },
-    6: { period: true },
-    7: { period: true },
-    8: { period: true },
-    9: { period: true },
-    14: { fertile: true },
-    15: { fertile: true },
-    16: { fertile: true },
-    17: { fertile: true },
-    20: { logged: true },
-    21: { logged: true },
+  useEffect(() => {
+    loadCycleData();
+  }, [currentMonth]);
+
+  const loadCycleData = async () => {
+    const data = await AsyncStorage.getItem('cycleData');
+    if (data) {
+      const { lastPeriodDate, cycleLength = 28, periodLength = 5 } = JSON.parse(data);
+      const [day, month, year] = lastPeriodDate.split('/');
+      const lastPeriod = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+      
+      const newCycleData: Record<number, { period?: boolean; fertile?: boolean; logged?: boolean }> = {};
+      
+      // Calculate all cycles up to current month
+      const startOfMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+      const endOfMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
+      
+      let cycleStart = new Date(lastPeriod);
+      
+      // Go back to find cycles before the selected month
+      while (cycleStart > startOfMonth) {
+        cycleStart.setDate(cycleStart.getDate() - cycleLength);
+      }
+      
+      // Mark all cycles in the current month view
+      while (cycleStart <= endOfMonth) {
+        // Mark period days
+        for (let i = 0; i < periodLength; i++) {
+          const periodDay = new Date(cycleStart);
+          periodDay.setDate(cycleStart.getDate() + i);
+          if (periodDay.getMonth() === currentMonth.getMonth() && periodDay.getFullYear() === currentMonth.getFullYear()) {
+            newCycleData[periodDay.getDate()] = { period: true };
+          }
+        }
+        
+        // Mark fertile window (days 12-16 of cycle)
+        for (let i = 11; i <= 15; i++) {
+          const fertileDay = new Date(cycleStart);
+          fertileDay.setDate(cycleStart.getDate() + i);
+          if (fertileDay.getMonth() === currentMonth.getMonth() && fertileDay.getFullYear() === currentMonth.getFullYear()) {
+            newCycleData[fertileDay.getDate()] = { fertile: true };
+          }
+        }
+        
+        cycleStart.setDate(cycleStart.getDate() + cycleLength);
+      }
+      
+      setCycleData(newCycleData);
+    }
+  };
+
+  const changeMonth = (direction: number) => {
+    const newMonth = new Date(currentMonth);
+    newMonth.setMonth(currentMonth.getMonth() + direction);
+    setCurrentMonth(newMonth);
   };
 
   return (
@@ -33,16 +79,16 @@ export default function CalendarViewScreen({ navigation }: any) {
 
       <View style={styles.content}>
         <View style={styles.monthHeader}>
-          <TouchableOpacity style={styles.navButton}>
+          <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(-1)}>
             <Ionicons name="chevron-back" size={24} color="#1A1A1A" />
           </TouchableOpacity>
-          <Text style={styles.monthText}>{new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</Text>
-          <TouchableOpacity style={styles.navButton}>
+          <Text style={styles.monthText}>{currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</Text>
+          <TouchableOpacity style={styles.navButton} onPress={() => changeMonth(1)}>
             <Ionicons name="chevron-forward" size={24} color="#1A1A1A" />
           </TouchableOpacity>
         </View>
 
-        <TrackingCalendar selectedDate={selectedDate} onDateSelect={setSelectedDate} cycleData={cycleData} />
+        <TrackingCalendar selectedDate={selectedDate} onDateSelect={setSelectedDate} cycleData={cycleData} currentMonth={currentMonth} />
 
         <View style={styles.info}>
           <Text style={styles.infoTitle}>Day {selectedDate}</Text>

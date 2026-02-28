@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FertiTerra Splash Generator</title>
+</head>
+<body style="margin: 0; padding: 0;">
+    <canvas id="canvas" width="1284" height="2778"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // White background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1284, 2778);
+        
+        // Red circle
+        ctx.fillStyle = '#E63946';
+        ctx.beginPath();
+        ctx.arc(642, 1200, 150, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // White "F"
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 180px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('F', 642, 1200);
+        
+        // FertiTerra text
+        ctx.font = 'bold 80px Arial';
+        ctx.fillStyle = '#E63946';
+        ctx.fillText('Ferti', 580, 1450);
+        ctx.fillStyle = '#2A9D8F';
+        ctx.fillText('Terra', 750, 1450);
+        
+        // Tagline
+        ctx.font = '32px Arial';
+        ctx.fillStyle = '#2A9D8F';
+        ctx.fillText("You've Got Questions. We've Got Fertility", 642, 1550);
+        
+        // Download button
+        const link = document.createElement('a');
+        link.download = 'splash-icon.png';
+        link.href = canvas.toDataURL();
+        link.click();
+        
+        document.body.innerHTML = '<h1 style="text-align:center; margin-top:50px;">Splash image downloaded! Replace the splash-icon.png in your assets folder.</h1>';
+    </script>
+</body>
+</html>

@@ -1,28 +1,31 @@
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export default function TelemedicineScreen({ navigation }: any) {
+  const { colors } = useTheme();
+  
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.header, { backgroundColor: colors.card }]}>
         <Text style={styles.title}>Telemedicine</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
           <Ionicons name="videocam-outline" size={48} color="#2A9D8F" />
-          <Text style={styles.cardTitle}>Video Consultation</Text>
-          <Text style={styles.cardText}>Connect with healthcare professionals</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>Video Consultation</Text>
+          <Text style={[styles.cardText, { color: colors.textSecondary }]}>Connect with healthcare professionals</Text>
           <TouchableOpacity style={styles.button}>
             <Text style={styles.buttonText}>Book Appointment</Text>
           </TouchableOpacity>
         </View>
 
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
           <Ionicons name="chatbubbles-outline" size={48} color="#2A9D8F" />
-          <Text style={styles.cardTitle}>Chat with Doctor</Text>
-          <Text style={styles.cardText}>Get instant medical advice</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>Chat with Doctor</Text>
+          <Text style={[styles.cardText, { color: colors.textSecondary }]}>Get instant medical advice</Text>
           <TouchableOpacity style={styles.button}>
             <Text style={styles.buttonText}>Start Chat</Text>
           </TouchableOpacity>
