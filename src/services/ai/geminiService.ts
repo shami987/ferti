@@ -1,9 +1,10 @@
-const GEMINI_API_KEY = 'AIzaSyC2ly9-bowEaLt7Uy4j1ShrFf9B9nV8mt4';
+const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY || '';
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com';
 
 let cachedGeminiApiUrl: string | null = null;
 
 const preferredModelOrder = [
+  'models/gemini-2.5-flash',
   'models/gemini-2.0-flash',
   'models/gemini-2.0-flash-lite',
   'models/gemini-1.5-flash',
@@ -57,7 +58,7 @@ export const sendMessageToGemini = async (message: string, conversationHistory: 
     
     const prompt = conversationHistory.length > 0
       ? conversationHistory.map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join('\n') + `\nUser: ${message}`
-      : `You are a helpful fertility and women's health assistant. Answer questions about menstrual cycles, fertility, pregnancy, and women's health.\n\nUser: ${message}`;
+      : `You are a helpful AI assistant. Answer the user's question clearly and directly.\n\nUser: ${message}`;
 
     const apiUrl = await resolveGeminiApiUrl();
     const response = await fetch(`${apiUrl}?key=${GEMINI_API_KEY}`, {
