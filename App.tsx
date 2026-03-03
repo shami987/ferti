@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
@@ -33,6 +33,7 @@ export default function App() {
 
 function AppContent() {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const [currentScreen, setCurrentScreen] = useState('splash');
   const [activeTab, setActiveTab] = useState('today');
   const [history, setHistory] = useState<string[]>([]);
@@ -101,7 +102,7 @@ function AppContent() {
     <View style={styles.container}>
       {renderScreen()}
       {showBottomNav && (
-        <View style={[styles.bottomNav, { backgroundColor: colors.card, borderTopColor: colors.border }]}>
+        <View style={[styles.bottomNav, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: insets.bottom + 8 }]}>
           <View style={[styles.navPadding, { backgroundColor: colors.background }]} />
           <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
             <Ionicons name="home" size={24} color={currentScreen === 'today' ? '#E63946' : colors.textSecondary} />
@@ -136,7 +137,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderTopColor: '#E5E5E5',
-    paddingBottom: 8,
     paddingTop: 6,
   },
   navPadding: {
