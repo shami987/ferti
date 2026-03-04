@@ -8,6 +8,7 @@ import SplashScreen from './src/features/onboarding/SplashScreen';
 import OnboardingScreen from './src/features/onboarding/OnboardingScreen';
 import LoginScreen from './src/features/auth/LoginScreen';
 import SignupScreen from './src/features/auth/SignupScreen';
+import OTPVerificationScreen from './src/features/auth/OTPVerificationScreen';
 import TodayScreen from './src/features/home/TodayScreen';
 import TrackingScreen from './src/features/tracking/TrackingScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
@@ -38,6 +39,7 @@ function AppContent() {
   const [activeTab, setActiveTab] = useState('today');
   const [history, setHistory] = useState<string[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [routeParams, setRouteParams] = useState<any>({});
 
   useEffect(() => {
     checkOnboardingStatus();
@@ -54,9 +56,10 @@ function AppContent() {
   };
 
   const navigation = {
-    navigate: (screen: string) => {
+    navigate: (screen: string, params?: any) => {
       setHistory((prev) => [...prev, currentScreen]);
       setCurrentScreen(screen);
+      if (params) setRouteParams(params);
     },
     goBack: () => {
       setHistory((prev) => {
@@ -77,11 +80,13 @@ function AppContent() {
   const showBottomNav = isAuthenticated && mainScreens.includes(currentScreen);
 
   const renderScreen = () => {
+    const route = { params: routeParams };
     switch (currentScreen) {
       case 'splash': return <SplashScreen navigation={navigation} />;
       case 'onboarding': return <OnboardingScreen navigation={navigation} />;
       case 'login': return <LoginScreen navigation={navigation} />;
       case 'signup': return <SignupScreen navigation={navigation} />;
+      case 'otpVerification': return <OTPVerificationScreen route={route} navigation={navigation} />;
       case 'forgotPassword': return <ForgotPasswordScreen navigation={navigation} />;
       case 'today': return <TodayScreen navigation={navigation} />;
       case 'tracking': return <TrackingScreen navigation={navigation} />;
