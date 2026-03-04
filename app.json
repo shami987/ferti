@@ -4,6 +4,7 @@
     "slug": "ferti-terra-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "fertiterra",
     "icon": "./assets/logoo.png",
     "userInterfaceStyle": "light",
     "splash": {
@@ -38,7 +39,8 @@
           "imageWidth": 220,
           "resizeMode": "contain"
         }
-      ]
+      ],
+      "expo-web-browser"
     ]
   }
 }
