@@ -1,7 +1,7 @@
 # FertiTerra Mobile App - Feature Overview
 
 ## 🎯 App Purpose
-FertiTerra is a comprehensive fertility tracking and women's health application that helps users monitor their menstrual cycles, predict ovulation, track symptoms, and connect with healthcare professionals.
+FertiTerra is a comprehensive fertility tracking and women's health application that helps users monitor their menstrual cycles, predict ovulation, track symptoms, and access educational courses.
 
 ---
 
@@ -43,37 +43,37 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 
 ---
 
-### 3. **AI Assistant**
+### 3. **Community**
 **What users can do:**
-- Ask fertility-related questions
-- Get personalized health advice
-- Receive cycle insights
-- Learn about symptoms
-- Get conception tips
-- Understand cycle phases
+- Connect with other users
+- Share experiences and tips
+- Join discussion forums
+- Ask questions to the community
+- Share success stories
+- Get support from peers
 
 **Benefits:**
-- 24/7 health guidance
-- Instant answers to fertility questions
-- Personalized recommendations
-- Educational support
+- Peer support and encouragement
+- Shared experiences and knowledge
+- Community-driven insights
+- Social connection
 
 ---
 
-### 4. **Telemedicine**
+### 4. **Learn**
 **What users can do:**
-- Book video consultations with doctors
-- Chat with fertility specialists
-- Connect with gynecologists
-- Schedule appointments
-- Get professional medical advice
-- Access reproductive health experts
+- Access fertility education courses
+- Watch educational videos
+- Read expert articles
+- Take interactive quizzes
+- Get certified in fertility knowledge
+- Access reproductive health learning materials
 
 **Benefits:**
-- Remote healthcare access
-- Expert medical guidance
-- Convenient consultations
-- Professional fertility support
+- Comprehensive fertility education
+- Expert knowledge at your fingertips
+- Self-paced learning
+- Evidence-based information
 
 ---
 
@@ -98,7 +98,7 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 
 ### **Onboarding Flow**
 1. **Splash Screen** - Brand introduction
-2. **Welcome** - Choose your goal (Track Period, Try to Conceive, Talk to Doctors, Ask AI)
+2. **Welcome** - Choose your goal (Track Period, Try to Conceive, Learn Courses, Join Community)
 3. **Birth Year** - Age-based predictions
 4. **Last Period Date** - Calendar selection
 5. **Cycle Regularity** - Yes/No/Not Sure
@@ -112,8 +112,8 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 ### **Main Navigation (5 Tabs)**
 1. 🏠 **Today** - Home dashboard
 2. 📊 **Tracking** - Cycle tracking
-3. ✨ **AI** - AI assistant
-4. 📹 **Telemedicine** - Doctor consultations
+3. 👥 **Community** - Connect with users
+4. 📚 **Learn** - Educational courses
 5. ⚙️ **Settings** - App settings
 
 ---
@@ -130,7 +130,7 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 1. **Period Tracking** - Regular cycle monitoring
 2. **Fertility Planning** - Conception assistance
 3. **Health Monitoring** - Symptom tracking
-4. **Medical Consultation** - Professional guidance
+4. **Educational Learning** - Knowledge acquisition
 5. **Education** - Learning about reproductive health
 
 ---
@@ -147,10 +147,10 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 - Personalized recommendations
 - Data-driven insights
 
-### 3. **Integrated Healthcare**
-- Direct access to specialists
-- Video consultations
-- Chat with doctors
+### 3. **Integrated Community**
+- Connect with other users
+- Discussion forums
+- Peer support
 
 ### 4. **Smart Tracking**
 - Multiple symptom tracking
@@ -222,15 +222,15 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 ### For Users:
 - Better reproductive health understanding
 - Improved fertility planning
-- Access to healthcare professionals
+- Access to educational courses
 - Personalized health insights
 - Convenient tracking
 
-### For Healthcare Providers:
-- Patient data access
-- Remote consultations
-- Better patient engagement
-- Data-driven care
+### For Educators:
+- Course engagement analytics
+- Learning progress tracking
+- Better student engagement
+- Data-driven education
 
 ---
 
@@ -247,9 +247,9 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 
 ## 🎯 Competitive Advantages
 
-1. **All-in-One Solution** - Tracking + AI + Telemedicine
-2. **AI-Powered Insights** - Smart predictions
-3. **Direct Doctor Access** - Integrated telemedicine
+1. **All-in-One Solution** - Tracking + Community + Learning
+2. **Community-Powered** - Peer support and shared experiences
+3. **Direct Course Access** - Integrated learning platform
 4. **Partner Mode** - Relationship support
 5. **Clean, Modern UI** - Professional medical design
 6. **Comprehensive Tracking** - Multiple health metrics
@@ -262,15 +262,15 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 - Privacy Policy
 - In-app guidance
 - AI assistant for questions
-- Professional medical support
+- Educational course support
 
 ---
 
 ## 🌟 Key Selling Points
 
 ✅ **Comprehensive** - All fertility needs in one app
-✅ **Intelligent** - AI-powered predictions
-✅ **Connected** - Direct access to doctors
+✅ **Connected** - Community support and connection
+✅ **Educational** - Direct access to courses
 ✅ **Private** - Secure health data
 ✅ **Easy** - Intuitive interface
 ✅ **Personalized** - Tailored to each user
@@ -283,8 +283,8 @@ FertiTerra is a comprehensive fertility tracking and women's health application 
 - Tracking consistency
 - Prediction accuracy
 - User satisfaction
-- Doctor consultations booked
-- AI assistant engagement
+- Courses completed
+- Community engagement
 
 ---
 
