@@ -1,11 +1,32 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
-import { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { useState, useEffect } from 'react';
+import * as WebBrowser from 'expo-web-browser';
+import * as Google from 'expo-auth-session/providers/google';
+
+WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen({ navigation }: any) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+
+  const [request, response, promptAsync] = Google.useAuthRequest({
+    clientId: 'YOUR_WEB_CLIENT_ID.apps.googleusercontent.com',
+    iosClientId: 'YOUR_IOS_CLIENT_ID.apps.googleusercontent.com',
+    androidClientId: 'YOUR_ANDROID_CLIENT_ID.apps.googleusercontent.com',
+    webClientId: 'YOUR_WEB_CLIENT_ID.apps.googleusercontent.com',
+  });
+
+  // Handle Google Sign-In response
+  useEffect(() => {
+    if (response?.type === 'success') {
+      const { authentication } = response;
+      console.log('Google Sign-In Success:', authentication);
+      navigation.setAuth(true);
+      navigation.navigate('today');
+    }
+  }, [response]);
 
   const validateEmail = (text: string) => {
     setEmail(text);
@@ -43,8 +64,20 @@ export default function LoginScreen({ navigation }: any) {
     console.log('Sign in:', { email, password });
   };
 
+  const handleGoogleSignIn = () => {
+    promptAsync();
+  };
+
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+      style={styles.container} 
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
+      <ScrollView 
+        style={styles.scrollView} 
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
       <View style={styles.logoContainer}>
         <View style={styles.logo}>
           <Text style={styles.logoText}>F</Text>
@@ -91,17 +124,31 @@ export default function LoginScreen({ navigation }: any) {
           <Text style={styles.buttonText}>Sign in</Text>
         </TouchableOpacity>
 
+        <View style={styles.divider}>
+          <View style={styles.dividerLine} />
+          <Text style={styles.dividerText}>OR</Text>
+          <View style={styles.dividerLine} />
+        </View>
+
+        <TouchableOpacity style={styles.googleButton} onPress={handleGoogleSignIn}>
+          <Text style={styles.googleIcon}>G</Text>
+          <Text style={styles.googleButtonText}>Continue with Google</Text>
+        </TouchableOpacity>
+
         <Text style={styles.footer}>
           Don't have an account? <Text style={styles.link} onPress={() => navigation.navigate('signup')}>Sign up</Text>
         </Text>
-        <Text style={styles.backLink}>← Back to Home</Text>
+        <Text style={styles.backLink}>Back to Home</Text>
       </View>
-    </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
+  scrollView: { flex: 1 },
+  scrollContent: { flexGrow: 1, paddingBottom: 40 },
   logoContainer: { alignItems: 'center', marginTop: 60, marginBottom: 40 },
   logo: { width: 60, height: 60, borderRadius: 30, backgroundColor: '#E63946', justifyContent: 'center', alignItems: 'center', marginBottom: 12 },
   logoText: { color: '#FFFFFF', fontSize: 32, fontWeight: 'bold' },
@@ -118,6 +165,12 @@ const styles = StyleSheet.create({
   errorText: { color: '#E63946', fontSize: 12, marginBottom: 12, marginTop: -4 },
   button: { backgroundColor: '#E63946', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 12 },
   buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 24 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: '#E0E0E0' },
+  dividerText: { marginHorizontal: 16, color: '#6C757D', fontSize: 14 },
+  googleButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E0E0E0', padding: 16, borderRadius: 12 },
+  googleIcon: { fontSize: 20, fontWeight: 'bold', color: '#4285F4', marginRight: 12 },
+  googleButtonText: { color: '#1A1A1A', fontSize: 16, fontWeight: '600' },
   forgotPassword: { alignSelf: 'flex-end', marginBottom: 8 },
   forgotPasswordText: { color: '#E63946', fontSize: 14, fontWeight: '600' },
   footer: { textAlign: 'center', marginTop: 24, color: '#6C757D' },
