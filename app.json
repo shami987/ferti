@@ -7,6 +7,11 @@
     "scheme": "fertiterra",
     "icon": "./assets/logoo.png",
     "userInterfaceStyle": "light",
+    "development": {
+      "build": {
+        "developmentClient": false
+      }
+    },
     "extra": {
       "eas": {
         "projectId": "your-project-id"

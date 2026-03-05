@@ -23,7 +23,7 @@ export default function SettingsScreen({ navigation }: any) {
         <View style={[styles.section, { backgroundColor: colors.card }]}>
           <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Account</Text>
           
-          <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('settings')}>
+          <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('profileEdit')}>
             <Ionicons name="person-outline" size={22} color="#E63946" />
             <Text style={[styles.menuText, { color: colors.text }]}>Profile</Text>
             <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />

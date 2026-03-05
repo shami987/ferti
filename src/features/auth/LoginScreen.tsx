@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
 import { apiCall, API_CONFIG } from '../../config/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import SlimToast from '../../components/common/SlimToast';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -12,6 +14,9 @@ export default function LoginScreen({ navigation }: any) {
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
+  const [toastType, setToastType] = useState<'success' | 'error' | 'info'>('info');
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     clientId: 'PASTE_YOUR_WEB_CLIENT_ID_HERE.apps.googleusercontent.com',
@@ -44,8 +49,10 @@ export default function LoginScreen({ navigation }: any) {
 
       if (data.success) {
         console.log('Google login successful:', data);
-        navigation.setAuth(true);
-        navigation.navigate('today');
+        const token = data.accessToken || data.token || data.jwt || data?.data?.accessToken;
+        if (token) {
+          await navigation.login(token);
+        }
       } else {
         Alert.alert('Login Failed', data.message || 'Google login failed');
       }
@@ -77,17 +84,21 @@ export default function LoginScreen({ navigation }: any) {
   };
 
   const handleSignIn = async () => {
+    console.log('Login: submit clicked');
     if (!email) {
       setEmailError('Email is required');
+      console.log('Login: missing email');
       return;
     }
     if (!password) {
       setPasswordError('Password is required');
+      console.log('Login: missing password');
       return;
     }
     if (emailError || passwordError) return;
 
     setIsLoading(true);
+    console.log('Login: sending request', { email: email.trim() });
 
     try {
       const data = await apiCall(API_CONFIG.ENDPOINTS.AUTH.LOGIN, {
@@ -98,37 +109,35 @@ export default function LoginScreen({ navigation }: any) {
         }),
       });
 
+      console.log('Login: response', data);
       if (data.success) {
-        // Store the token if needed (you might want to use AsyncStorage)
-        console.log('Login successful:', data);
-        navigation.setAuth(true);
-        navigation.navigate('today');
-      } else {
-        if (data.emailVerificationRequired) {
-          Alert.alert(
-            'Email Verification Required',
-            data.message,
-            [
-              {
-                text: 'Verify Now',
-                onPress: () => {
-                  navigation.navigate('otpVerification', {
-                    email: email.trim(),
-                    firstName: data.user?.firstName || '',
-                  });
-                },
-              },
-              { text: 'Cancel', style: 'cancel' },
-            ]
-          );
-        } else {
-          Alert.alert('Login Failed', data.message || 'Invalid credentials');
+        setToastType('success');
+        setToastMsg(data.message || 'Login successful');
+        setToastVisible(true);
+        const token = data.accessToken || data.token || data.jwt || data?.data?.accessToken;
+        if (token) {
+          await navigation.login(token);
         }
+        console.log('Login successful:', data);
+        setTimeout(() => {
+          setToastVisible(false);
+        }, 800);
+      } else {
+        setToastType('error');
+        setToastMsg(data.message || 'Invalid credentials');
+        setToastVisible(true);
+        setTimeout(() => setToastVisible(false), 1500);
       }
     } catch (error) {
-      console.error('Login error:', error);
-      Alert.alert('Network Error', 'Please check your internet connection and try again.');
+      const anyErr: any = error;
+      const serverMsg = anyErr?.data?.message || anyErr?.message;
+      console.error('Login: error', error);
+      setToastType('error');
+      setToastMsg(serverMsg || 'Please check your internet connection and try again.');
+      setToastVisible(true);
+      setTimeout(() => setToastVisible(false), 1500);
     } finally {
+      console.log('Login: done');
       setIsLoading(false);
     }
   };
@@ -146,6 +155,7 @@ export default function LoginScreen({ navigation }: any) {
       style={styles.container} 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
+      <SlimToast visible={toastVisible} message={toastMsg} type={toastType} />
       <ScrollView 
         style={styles.scrollView} 
         contentContainerStyle={styles.scrollContent}
