@@ -1,8 +1,8 @@
-import { API_BASE_URL } from '@env';
+import { API_BASE_URL, EXPO_PUBLIC_API_BASE_URL } from '@env';
 
 // API Configuration
 export const API_CONFIG = {
-  BASE_URL: API_BASE_URL || 'http://192.168.1.69:3001/api',
+  BASE_URL: (EXPO_PUBLIC_API_BASE_URL || API_BASE_URL || 'http://localhost:3001/api').replace(/\/+$/, ''),
   ENDPOINTS: {
     AUTH: {
       REGISTER: '/auth/register',
@@ -43,7 +43,19 @@ export const apiCall = async (endpoint: string, options: RequestInit = {}) => {
 
   try {
     const response = await fetch(url, mergedOptions);
-    const data = await response.json();
+    const text = await response.text();
+    let data: any = {};
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      data = { raw: text };
+    }
+    if (!response.ok) {
+      const err: any = new Error(data?.message || `Request failed with status ${response.status}`);
+      (err as any).status = response.status;
+      (err as any).data = data;
+      throw err;
+    }
     return data;
   } catch (error) {
     console.error('API call error:', error);
