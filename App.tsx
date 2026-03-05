@@ -12,8 +12,8 @@ import OTPVerificationScreen from './src/features/auth/OTPVerificationScreen';
 import TodayScreen from './src/features/home/TodayScreen';
 import TrackingScreen from './src/features/tracking/TrackingScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
-import TelemedicineScreen from './src/features/telemedicine/TelemedicineScreen';
-import AIAssistantScreen from './src/features/ai-assistant/AIAssistantScreen';
+import LearnScreen from './src/features/learn/LearnScreen';
+import CommunityScreen from './src/features/community/CommunityScreen';
 import SettingsScreen from './src/features/profile/SettingsScreen';
 import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
@@ -76,7 +76,7 @@ function AppContent() {
     setAuth: (value: boolean) => setIsAuthenticated(value),
   };
 
-  const mainScreens = ['today', 'tracking', 'ai', 'telemedicine', 'settings'];
+  const mainScreens = ['today', 'tracking', 'community', 'learn', 'settings'];
   const showBottomNav = isAuthenticated && mainScreens.includes(currentScreen);
 
   const renderScreen = () => {
@@ -91,8 +91,8 @@ function AppContent() {
       case 'today': return <TodayScreen navigation={navigation} />;
       case 'tracking': return <TrackingScreen navigation={navigation} />;
       case 'calendar': return <CalendarViewScreen navigation={navigation} />;
-      case 'ai': return <AIAssistantScreen navigation={navigation} />;
-      case 'telemedicine': return <TelemedicineScreen navigation={navigation} />;
+      case 'community': return <CommunityScreen navigation={navigation} />;
+      case 'learn': return <LearnScreen navigation={navigation} />;
       case 'settings': return <SettingsScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
       case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
@@ -117,13 +117,13 @@ function AppContent() {
             <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : colors.textSecondary} />
             <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'tracking' && styles.navLabelActive]}>Tracking</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
-            <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : colors.textSecondary} />
-            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'ai' && styles.navLabelActive]}>AI</Text>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('community')}>
+            <Ionicons name="people" size={24} color={currentScreen === 'community' ? '#2A9D8F' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'community' && styles.navLabelActive]}>Community</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
-            <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : colors.textSecondary} />
-            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'telemedicine' && styles.navLabelActive]}>Doctor</Text>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('learn')}>
+            <Ionicons name="book" size={24} color={currentScreen === 'learn' ? '#2A9D8F' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'learn' && styles.navLabelActive]}>Learn</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('settings')}>
             <Ionicons name="settings" size={24} color={colors.textSecondary} />
