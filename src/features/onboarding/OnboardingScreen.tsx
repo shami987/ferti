@@ -632,18 +632,18 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   signInButton: {
-    backgroundColor: '#5B5F7D',
+    backgroundColor: '#2A9D8F',
     paddingVertical: 18,
     borderRadius: 30,
     alignItems: 'center',
   },
   signInButtonText: {
-    color: '#B8BFFF',
+    color: '#FFFFFF',
     fontSize: 18,
     fontWeight: '700',
   },
   signInButtonSubtext: {
-    color: '#B8BFFF',
+    color: '#FFFFFF',
     fontSize: 13,
     marginTop: 2,
   },
