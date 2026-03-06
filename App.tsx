@@ -21,6 +21,7 @@ import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
 import CycleSettingsScreen from './src/features/tracking/CycleSettingsScreen';
 import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
+import ProfileEditScreen from './src/features/profile/ProfileEditScreen';
 
 export default function App() {
   return (
@@ -42,15 +43,26 @@ function AppContent() {
   const [routeParams, setRouteParams] = useState<any>({});
 
   useEffect(() => {
-    checkOnboardingStatus();
+    checkAuthStatus();
   }, []);
 
-  const checkOnboardingStatus = async () => {
-    const hasCompleted = await AsyncStorage.getItem('hasCompletedOnboarding');
-    if (hasCompleted === 'true') {
-      setIsAuthenticated(true);
-      setTimeout(() => {
+  const checkAuthStatus = async () => {
+    try {
+      const token = await AsyncStorage.getItem('authToken');
+      if (token && token.length > 10) { // Basic validation
+        setIsAuthenticated(true);
         setCurrentScreen('today');
+      } else {
+        // Clear invalid token
+        await AsyncStorage.removeItem('authToken');
+        setTimeout(() => {
+          setCurrentScreen('onboarding');
+        }, 3000);
+      }
+    } catch (error) {
+      console.error('Auth check error:', error);
+      setTimeout(() => {
+        setCurrentScreen('onboarding');
       }, 3000);
     }
   };
@@ -73,7 +85,18 @@ function AppContent() {
         return next;
       });
     },
-    setAuth: (value: boolean) => setIsAuthenticated(value),
+    setAuth: async (value: boolean) => {
+      setIsAuthenticated(value);
+      if (!value) {
+        await AsyncStorage.removeItem('authToken');
+        setCurrentScreen('onboarding');
+      }
+    },
+    login: async (token: string) => {
+      await AsyncStorage.setItem('authToken', token);
+      setIsAuthenticated(true);
+      setCurrentScreen('today');
+    },
   };
 
   const mainScreens = ['today', 'tracking', 'community', 'learn', 'settings'];
@@ -94,6 +117,7 @@ function AppContent() {
       case 'community': return <CommunityScreen navigation={navigation} />;
       case 'learn': return <LearnScreen navigation={navigation} />;
       case 'settings': return <SettingsScreen navigation={navigation} />;
+      case 'profileEdit': return <ProfileEditScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
       case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
       case 'CycleHistory': return <CycleHistoryScreen navigation={navigation} />;

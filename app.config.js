@@ -1,3 +1,15 @@
-export default {
-  API_BASE_URL: 'http://192.168.1.69:3001/api',
+const appJson = require('./app.json');
+
+module.exports = ({ config }) => {
+  const expo = appJson.expo || {};
+  return {
+    ...appJson,
+    expo: {
+      ...expo,
+      scheme: expo.scheme || 'fertiterra',
+      extra: {
+        ...(expo.extra || {}),
+      },
+    },
+  };
 };

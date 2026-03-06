@@ -1,9 +1,11 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { useState } from 'react';
+import { apiCall, API_CONFIG } from '../../config/api';
 
 export default function ForgotPasswordScreen({ navigation }: any) {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   const validateEmail = (text: string) => {
     setEmail(text);
@@ -15,14 +17,37 @@ export default function ForgotPasswordScreen({ navigation }: any) {
     }
   };
 
-  const handleResetPassword = () => {
+  const handleResetPassword = async () => {
+    console.log('ForgotPassword: submit clicked');
     if (!email) {
       setEmailError('Email is required');
+      console.log('ForgotPassword: missing email');
       return;
     }
     if (emailError) return;
-    
-    console.log('Reset password for:', email);
+    setIsLoading(true);
+    console.log('ForgotPassword: sending request', { email: email.trim() });
+    try {
+      const data = await apiCall(API_CONFIG.ENDPOINTS.AUTH.FORGOT_PASSWORD, {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (data?.success) {
+        console.log('ForgotPassword: response', data);
+        Alert.alert('Reset Email Sent', data?.message || 'If an account exists, a reset email/code was sent.', [
+          { text: 'OK', onPress: () => navigation.navigate('login') },
+        ]);
+      } else {
+        Alert.alert('Failed', data?.message || 'Could not send reset. Please try again.');
+      }
+    } catch (e: any) {
+      const msg = e?.data?.message || e?.message;
+      console.error('ForgotPassword: error', e);
+      Alert.alert('Failed', msg || 'Please check your connection and try again.');
+    } finally {
+      console.log('ForgotPassword: done');
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -53,8 +78,8 @@ export default function ForgotPasswordScreen({ navigation }: any) {
         />
         {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
 
-        <TouchableOpacity style={styles.button} onPress={handleResetPassword}>
-          <Text style={styles.buttonText}>Reset Password</Text>
+        <TouchableOpacity style={styles.button} onPress={handleResetPassword} disabled={isLoading}>
+          <Text style={styles.buttonText}>{isLoading ? 'Sending...' : 'Reset Password'}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => navigation.navigate('login')}>

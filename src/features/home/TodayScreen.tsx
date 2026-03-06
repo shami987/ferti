@@ -2,9 +2,29 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet, TextInput, Image 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme } from '../../contexts/ThemeContext';
+import { useEffect, useState } from 'react';
+import { apiCall, API_CONFIG } from '../../config/api';
 
 export default function TodayScreen({ navigation }: any) {
   const { colors } = useTheme();
+  const [firstName, setFirstName] = useState<string | null>(null);
+  const [loadingProfile, setLoadingProfile] = useState(false);
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      try {
+        setLoadingProfile(true);
+        const data = await apiCall(API_CONFIG.ENDPOINTS.AUTH.PROFILE, { method: 'GET' });
+        const name = data?.data?.firstName || data?.user?.firstName || null;
+        setFirstName(name);
+      } catch (e) {
+        // ignore; show fallback
+      } finally {
+        setLoadingProfile(false);
+      }
+    };
+    loadProfile();
+  }, []);
   
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
@@ -15,7 +35,9 @@ export default function TodayScreen({ navigation }: any) {
               <Ionicons name="person" size={24} color="#FFFFFF" />
             </View>
             <View>
-              <Text style={[styles.greeting, { color: colors.text }]}>Hey, Ornella!</Text>
+              <Text style={[styles.greeting, { color: colors.text }]}>
+                {loadingProfile ? 'Hey...' : `Hey${firstName ? `, ${firstName}` : ''}!`}
+              </Text>
               <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Track your fertility journey</Text>
             </View>
           </View>

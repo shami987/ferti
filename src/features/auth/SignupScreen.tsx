@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { apiCall, API_CONFIG } from '../../config/api';
+import SlimToast from '../../components/common/SlimToast';
 
 export default function SignupScreen({ navigation }: any) {
   const [firstName, setFirstName] = useState('');
@@ -27,6 +28,9 @@ export default function SignupScreen({ navigation }: any) {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
+  const [toastType, setToastType] = useState<'success' | 'error' | 'info'>('info');
 
   const validateFirstName = (text: string) => {
     setFirstName(text);
@@ -100,6 +104,7 @@ export default function SignupScreen({ navigation }: any) {
   };
 
   const handleSignup = async () => {
+    console.log('Signup: submit clicked');
     const trimmedFirstName = firstName.trim();
     const trimmedLastName = lastName.trim();
     const trimmedEmail = email.trim();
@@ -127,10 +132,19 @@ export default function SignupScreen({ navigation }: any) {
     setConfirmError(nextConfirmError);
 
     if (nextFirstNameError || nextLastNameError || nextEmailError || nextPasswordError || nextConfirmError) {
+      console.log('Signup: validation errors', {
+        nextFirstNameError,
+        nextLastNameError,
+        nextEmailError,
+        nextPasswordError,
+        nextConfirmError,
+      });
+      Alert.alert('Missing or invalid fields', 'Please fix the highlighted fields and try again.');
       return;
     }
 
     setIsLoading(true);
+    console.log('Signup: sending request', { email: trimmedEmail });
 
     try {
       const data = await apiCall(API_CONFIG.ENDPOINTS.AUTH.REGISTER, {
@@ -143,29 +157,31 @@ export default function SignupScreen({ navigation }: any) {
         }),
       });
 
+      console.log('Signup: response', data);
       if (data.success) {
-        Alert.alert(
-          'Registration Successful!',
-          data.message || 'Please check your email for verification code.',
-          [
-            {
-              text: 'OK',
-              onPress: () => {
-                navigation.navigate('otpVerification', {
-                  email: trimmedEmail,
-                  firstName: trimmedFirstName,
-                });
-              },
-            },
-          ]
-        );
+        setToastType('success');
+        setToastMsg(data.message || 'Your account has been created. You can now login.');
+        setToastVisible(true);
+        setTimeout(() => {
+          setToastVisible(false);
+          navigation.navigate('login');
+        }, 1200);
       } else {
-        Alert.alert('Registration Failed', data.message || 'Something went wrong. Please try again.');
+        setToastType('error');
+        setToastMsg(data.message || 'Something went wrong. Please try again.');
+        setToastVisible(true);
+        setTimeout(() => setToastVisible(false), 1500);
       }
     } catch (error) {
-      console.error('Signup error:', error);
-      Alert.alert('Network Error', 'Please check your internet connection and try again.');
+      const anyErr: any = error;
+      const serverMsg = anyErr?.data?.message || anyErr?.message;
+      console.error('Signup: error', error);
+      setToastType('error');
+      setToastMsg(serverMsg || 'Please check your internet connection and try again.');
+      setToastVisible(true);
+      setTimeout(() => setToastVisible(false), 1500);
     } finally {
+      console.log('Signup: done');
       setIsLoading(false);
     }
   };
@@ -176,6 +192,7 @@ export default function SignupScreen({ navigation }: any) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 0}
     >
+      <SlimToast visible={toastVisible} message={toastMsg} type={toastType} />
       <ScrollView
         style={styles.container}
         contentContainerStyle={styles.scrollContent}
@@ -241,6 +258,14 @@ export default function SignupScreen({ navigation }: any) {
               <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={24} color="#6C757D" />
             </TouchableOpacity>
           </View>
+          <TextInput
+            style={[styles.input, passwordError ? styles.inputError : null]}
+            placeholder="At least 8 characters"
+            placeholderTextColor="#6C757D"
+            secureTextEntry={true}
+            value={password}
+            onChangeText={validatePassword}
+          />
           {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
 
           <Text style={styles.label}>Confirm Password *</Text>
