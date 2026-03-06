@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Animated } from 'react-native';
+import { View, Text, StyleSheet, Animated, Platform } from 'react-native';
 
 export default function SplashScreen({ navigation }: any) {
   const logoScale = useRef(new Animated.Value(0)).current;
@@ -8,13 +8,14 @@ export default function SplashScreen({ navigation }: any) {
   const taglineOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    const useDriver = Platform.OS !== 'web';
     Animated.sequence([
       Animated.parallel([
-        Animated.spring(logoScale, { toValue: 1, tension: 50, friction: 7, useNativeDriver: true }),
-        Animated.timing(logoRotate, { toValue: 1, duration: 800, useNativeDriver: true }),
+        Animated.spring(logoScale, { toValue: 1, tension: 50, friction: 7, useNativeDriver: useDriver }),
+        Animated.timing(logoRotate, { toValue: 1, duration: 800, useNativeDriver: useDriver }),
       ]),
-      Animated.timing(brandOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
-      Animated.timing(taglineOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
+      Animated.timing(brandOpacity, { toValue: 1, duration: 500, useNativeDriver: useDriver }),
+      Animated.timing(taglineOpacity, { toValue: 1, duration: 500, useNativeDriver: useDriver }),
     ]).start();
 
     const timer = setTimeout(() => {

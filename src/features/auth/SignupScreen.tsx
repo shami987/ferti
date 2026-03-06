@@ -8,29 +8,51 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Alert,
 } from 'react-native';
+import { apiCall, API_CONFIG } from '../../config/api';
+import SlimToast from '../../components/common/SlimToast';
 
 export default function SignupScreen({ navigation }: any) {
-  const [name, setName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [nameError, setNameError] = useState('');
+  const [firstNameError, setFirstNameError] = useState('');
+  const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [confirmError, setConfirmError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
+  const [toastType, setToastType] = useState<'success' | 'error' | 'info'>('info');
 
-  const validateName = (text: string) => {
-    setName(text);
+  const validateFirstName = (text: string) => {
+    setFirstName(text);
     if (!text.trim()) {
-      setNameError('Full name is required');
+      setFirstNameError('First name is required');
       return;
     }
     if (text.trim().length < 2) {
-      setNameError('Name must be at least 2 characters');
+      setFirstNameError('First name must be at least 2 characters');
       return;
     }
-    setNameError('');
+    setFirstNameError('');
+  };
+
+  const validateLastName = (text: string) => {
+    setLastName(text);
+    if (!text.trim()) {
+      setLastNameError('Last name is required');
+      return;
+    }
+    if (text.trim().length < 2) {
+      setLastNameError('Last name must be at least 2 characters');
+      return;
+    }
+    setLastNameError('');
   };
 
   const validateEmail = (text: string) => {
@@ -78,13 +100,17 @@ export default function SignupScreen({ navigation }: any) {
     setConfirmError('');
   };
 
-  const handleNext = () => {
-    const trimmedName = name.trim();
+  const handleSignup = async () => {
+    console.log('Signup: submit clicked');
+    const trimmedFirstName = firstName.trim();
+    const trimmedLastName = lastName.trim();
     const trimmedEmail = email.trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const nextNameError =
-      !trimmedName ? 'Full name is required' : trimmedName.length < 2 ? 'Name must be at least 2 characters' : '';
+    const nextFirstNameError =
+      !trimmedFirstName ? 'First name is required' : trimmedFirstName.length < 2 ? 'First name must be at least 2 characters' : '';
+    const nextLastNameError =
+      !trimmedLastName ? 'Last name is required' : trimmedLastName.length < 2 ? 'Last name must be at least 2 characters' : '';
     const nextEmailError =
       !trimmedEmail ? 'Email is required' : !emailRegex.test(trimmedEmail) ? 'Please enter a valid email address' : '';
     const nextPasswordError =
@@ -96,17 +122,65 @@ export default function SignupScreen({ navigation }: any) {
           ? 'Passwords do not match'
           : '';
 
-    setNameError(nextNameError);
+    setFirstNameError(nextFirstNameError);
+    setLastNameError(nextLastNameError);
     setEmailError(nextEmailError);
     setPasswordError(nextPasswordError);
     setConfirmError(nextConfirmError);
 
-    if (nextNameError || nextEmailError || nextPasswordError || nextConfirmError) {
+    if (nextFirstNameError || nextLastNameError || nextEmailError || nextPasswordError || nextConfirmError) {
+      console.log('Signup: validation errors', {
+        nextFirstNameError,
+        nextLastNameError,
+        nextEmailError,
+        nextPasswordError,
+        nextConfirmError,
+      });
+      Alert.alert('Missing or invalid fields', 'Please fix the highlighted fields and try again.');
       return;
     }
 
-    navigation.setAuth(true);
-    navigation.navigate('today');
+    setIsLoading(true);
+    console.log('Signup: sending request', { email: trimmedEmail });
+
+    try {
+      const data = await apiCall(API_CONFIG.ENDPOINTS.AUTH.REGISTER, {
+        method: 'POST',
+        body: JSON.stringify({
+          firstName: trimmedFirstName,
+          lastName: trimmedLastName,
+          email: trimmedEmail,
+          password: password,
+        }),
+      });
+
+      console.log('Signup: response', data);
+      if (data.success) {
+        setToastType('success');
+        setToastMsg(data.message || 'Your account has been created. You can now login.');
+        setToastVisible(true);
+        setTimeout(() => {
+          setToastVisible(false);
+          navigation.navigate('login');
+        }, 1200);
+      } else {
+        setToastType('error');
+        setToastMsg(data.message || 'Something went wrong. Please try again.');
+        setToastVisible(true);
+        setTimeout(() => setToastVisible(false), 1500);
+      }
+    } catch (error) {
+      const anyErr: any = error;
+      const serverMsg = anyErr?.data?.message || anyErr?.message;
+      console.error('Signup: error', error);
+      setToastType('error');
+      setToastMsg(serverMsg || 'Please check your internet connection and try again.');
+      setToastVisible(true);
+      setTimeout(() => setToastVisible(false), 1500);
+    } finally {
+      console.log('Signup: done');
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -115,6 +189,7 @@ export default function SignupScreen({ navigation }: any) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 0}
     >
+      <SlimToast visible={toastVisible} message={toastMsg} type={toastType} />
       <ScrollView
         style={styles.container}
         contentContainerStyle={styles.scrollContent}
@@ -134,15 +209,25 @@ export default function SignupScreen({ navigation }: any) {
         <View style={styles.formContainer}>
           <Text style={styles.title}>Account Information</Text>
 
-          <Text style={styles.label}>Full Name *</Text>
+          <Text style={styles.label}>First Name *</Text>
           <TextInput
-            style={[styles.input, nameError ? styles.inputError : null]}
-            placeholder="Enter your full name"
+            style={[styles.input, firstNameError ? styles.inputError : null]}
+            placeholder="Enter your first name"
             placeholderTextColor="#6C757D"
-            value={name}
-            onChangeText={validateName}
+            value={firstName}
+            onChangeText={validateFirstName}
           />
-          {nameError ? <Text style={styles.errorText}>{nameError}</Text> : null}
+          {firstNameError ? <Text style={styles.errorText}>{firstNameError}</Text> : null}
+
+          <Text style={styles.label}>Last Name *</Text>
+          <TextInput
+            style={[styles.input, lastNameError ? styles.inputError : null]}
+            placeholder="Enter your last name"
+            placeholderTextColor="#6C757D"
+            value={lastName}
+            onChangeText={validateLastName}
+          />
+          {lastNameError ? <Text style={styles.errorText}>{lastNameError}</Text> : null}
 
           <Text style={styles.label}>Email Address *</Text>
           <TextInput
@@ -159,7 +244,7 @@ export default function SignupScreen({ navigation }: any) {
           <Text style={styles.label}>Password *</Text>
           <TextInput
             style={[styles.input, passwordError ? styles.inputError : null]}
-            placeholder="At least 6 characters"
+            placeholder="At least 8 characters"
             placeholderTextColor="#6C757D"
             secureTextEntry={true}
             value={password}
@@ -178,8 +263,12 @@ export default function SignupScreen({ navigation }: any) {
           />
           {confirmError ? <Text style={styles.errorText}>{confirmError}</Text> : null}
 
-          <TouchableOpacity style={styles.button} onPress={handleNext}>
-            <Text style={styles.buttonText}>Next</Text>
+          <TouchableOpacity 
+            style={[styles.button, isLoading && styles.buttonDisabled]} 
+            onPress={handleSignup}
+            disabled={isLoading}
+          >
+            <Text style={styles.buttonText}>{isLoading ? 'Creating Account...' : 'Sign Up'}</Text>
           </TouchableOpacity>
 
           <Text style={styles.footer}>
@@ -211,6 +300,7 @@ const styles = StyleSheet.create({
   inputError: { borderColor: '#E63946' },
   errorText: { color: '#E63946', fontSize: 12, marginBottom: 12, marginTop: -2 },
   button: { backgroundColor: '#E63946', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 12 },
+  buttonDisabled: { backgroundColor: '#B0B0B0' },
   buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
   footer: { textAlign: 'center', marginTop: 24, color: '#6C757D' },
   link: { color: '#E63946', fontWeight: '600' },

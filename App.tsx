@@ -8,11 +8,12 @@ import SplashScreen from './src/features/onboarding/SplashScreen';
 import OnboardingScreen from './src/features/onboarding/OnboardingScreen';
 import LoginScreen from './src/features/auth/LoginScreen';
 import SignupScreen from './src/features/auth/SignupScreen';
+import OTPVerificationScreen from './src/features/auth/OTPVerificationScreen';
 import TodayScreen from './src/features/home/TodayScreen';
 import TrackingScreen from './src/features/tracking/TrackingScreen';
 import CalendarViewScreen from './src/features/tracking/CalendarViewScreen';
-import TelemedicineScreen from './src/features/telemedicine/TelemedicineScreen';
-import AIAssistantScreen from './src/features/ai-assistant/AIAssistantScreen';
+import LearnScreen from './src/features/learn/LearnScreen';
+import CommunityScreen from './src/features/community/CommunityScreen';
 import SettingsScreen from './src/features/profile/SettingsScreen';
 import DailyLogScreen from './src/features/tracking/DailyLogScreen';
 import LogHistoryScreen from './src/features/tracking/LogHistoryScreen';
@@ -20,6 +21,7 @@ import CycleHistoryScreen from './src/features/tracking/CycleHistoryScreen';
 import CycleSettingsScreen from './src/features/tracking/CycleSettingsScreen';
 import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
+import ProfileEditScreen from './src/features/profile/ProfileEditScreen';
 
 export default function App() {
   return (
@@ -38,25 +40,38 @@ function AppContent() {
   const [activeTab, setActiveTab] = useState('today');
   const [history, setHistory] = useState<string[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [routeParams, setRouteParams] = useState<any>({});
 
   useEffect(() => {
-    checkOnboardingStatus();
+    checkAuthStatus();
   }, []);
 
-  const checkOnboardingStatus = async () => {
-    const hasCompleted = await AsyncStorage.getItem('hasCompletedOnboarding');
-    if (hasCompleted === 'true') {
-      setIsAuthenticated(true);
-      setTimeout(() => {
+  const checkAuthStatus = async () => {
+    try {
+      const token = await AsyncStorage.getItem('authToken');
+      if (token && token.length > 10) { // Basic validation
+        setIsAuthenticated(true);
         setCurrentScreen('today');
+      } else {
+        // Clear invalid token
+        await AsyncStorage.removeItem('authToken');
+        setTimeout(() => {
+          setCurrentScreen('onboarding');
+        }, 3000);
+      }
+    } catch (error) {
+      console.error('Auth check error:', error);
+      setTimeout(() => {
+        setCurrentScreen('onboarding');
       }, 3000);
     }
   };
 
   const navigation = {
-    navigate: (screen: string) => {
+    navigate: (screen: string, params?: any) => {
       setHistory((prev) => [...prev, currentScreen]);
       setCurrentScreen(screen);
+      if (params) setRouteParams(params);
     },
     goBack: () => {
       setHistory((prev) => {
@@ -70,25 +85,39 @@ function AppContent() {
         return next;
       });
     },
-    setAuth: (value: boolean) => setIsAuthenticated(value),
+    setAuth: async (value: boolean) => {
+      setIsAuthenticated(value);
+      if (!value) {
+        await AsyncStorage.removeItem('authToken');
+        setCurrentScreen('onboarding');
+      }
+    },
+    login: async (token: string) => {
+      await AsyncStorage.setItem('authToken', token);
+      setIsAuthenticated(true);
+      setCurrentScreen('today');
+    },
   };
 
-  const mainScreens = ['today', 'tracking', 'ai', 'telemedicine', 'settings'];
+  const mainScreens = ['today', 'tracking', 'community', 'learn', 'settings'];
   const showBottomNav = isAuthenticated && mainScreens.includes(currentScreen);
 
   const renderScreen = () => {
+    const route = { params: routeParams };
     switch (currentScreen) {
       case 'splash': return <SplashScreen navigation={navigation} />;
       case 'onboarding': return <OnboardingScreen navigation={navigation} />;
       case 'login': return <LoginScreen navigation={navigation} />;
       case 'signup': return <SignupScreen navigation={navigation} />;
+      case 'otpVerification': return <OTPVerificationScreen route={route} navigation={navigation} />;
       case 'forgotPassword': return <ForgotPasswordScreen navigation={navigation} />;
       case 'today': return <TodayScreen navigation={navigation} />;
       case 'tracking': return <TrackingScreen navigation={navigation} />;
       case 'calendar': return <CalendarViewScreen navigation={navigation} />;
-      case 'ai': return <AIAssistantScreen navigation={navigation} />;
-      case 'telemedicine': return <TelemedicineScreen navigation={navigation} />;
+      case 'community': return <CommunityScreen navigation={navigation} />;
+      case 'learn': return <LearnScreen navigation={navigation} />;
       case 'settings': return <SettingsScreen navigation={navigation} />;
+      case 'profileEdit': return <ProfileEditScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
       case 'LogHistory': return <LogHistoryScreen navigation={navigation} />;
       case 'CycleHistory': return <CycleHistoryScreen navigation={navigation} />;
@@ -112,13 +141,13 @@ function AppContent() {
             <Ionicons name="stats-chart" size={24} color={currentScreen === 'tracking' ? '#E63946' : colors.textSecondary} />
             <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'tracking' && styles.navLabelActive]}>Tracking</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('ai')}>
-            <Ionicons name="sparkles" size={24} color={currentScreen === 'ai' ? '#2A9D8F' : colors.textSecondary} />
-            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'ai' && styles.navLabelActive]}>AI</Text>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('community')}>
+            <Ionicons name="people" size={24} color={currentScreen === 'community' ? '#2A9D8F' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'community' && styles.navLabelActive]}>Community</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('telemedicine')}>
-            <Ionicons name="videocam" size={24} color={currentScreen === 'telemedicine' ? '#2A9D8F' : colors.textSecondary} />
-            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'telemedicine' && styles.navLabelActive]}>Doctor</Text>
+          <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('learn')}>
+            <Ionicons name="book" size={24} color={currentScreen === 'learn' ? '#2A9D8F' : colors.textSecondary} />
+            <Text style={[styles.navLabel, { color: colors.textSecondary }, currentScreen === 'learn' && styles.navLabelActive]}>Learn</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('settings')}>
             <Ionicons name="settings" size={24} color={colors.textSecondary} />
