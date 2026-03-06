@@ -10,6 +10,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { apiCall, API_CONFIG } from '../../config/api';
 import SlimToast from '../../components/common/SlimToast';
 
@@ -25,6 +26,8 @@ export default function SignupScreen({ navigation }: any) {
   const [passwordError, setPasswordError] = useState('');
   const [confirmError, setConfirmError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
   const [toastType, setToastType] = useState<'success' | 'error' | 'info'>('info');
@@ -242,6 +245,19 @@ export default function SignupScreen({ navigation }: any) {
           {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
 
           <Text style={styles.label}>Password *</Text>
+          <View style={styles.passwordContainer}>
+            <TextInput
+              style={[styles.passwordInput, passwordError ? styles.inputError : null]}
+              placeholder="At least 6 characters"
+              placeholderTextColor="#6C757D"
+              secureTextEntry={!showPassword}
+              value={password}
+              onChangeText={validatePassword}
+            />
+            <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
+              <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={24} color="#6C757D" />
+            </TouchableOpacity>
+          </View>
           <TextInput
             style={[styles.input, passwordError ? styles.inputError : null]}
             placeholder="At least 8 characters"
@@ -253,14 +269,19 @@ export default function SignupScreen({ navigation }: any) {
           {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
 
           <Text style={styles.label}>Confirm Password *</Text>
-          <TextInput
-            style={[styles.input, confirmError ? styles.inputError : null]}
-            placeholder="Confirm your password"
-            placeholderTextColor="#6C757D"
-            secureTextEntry={true}
-            value={confirmPassword}
-            onChangeText={validateConfirmPassword}
-          />
+          <View style={styles.passwordContainer}>
+            <TextInput
+              style={[styles.passwordInput, confirmError ? styles.inputError : null]}
+              placeholder="Confirm your password"
+              placeholderTextColor="#6C757D"
+              secureTextEntry={!showConfirmPassword}
+              value={confirmPassword}
+              onChangeText={validateConfirmPassword}
+            />
+            <TouchableOpacity onPress={() => setShowConfirmPassword(!showConfirmPassword)} style={styles.eyeIcon}>
+              <Ionicons name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'} size={24} color="#6C757D" />
+            </TouchableOpacity>
+          </View>
           {confirmError ? <Text style={styles.errorText}>{confirmError}</Text> : null}
 
           <TouchableOpacity 
@@ -297,6 +318,9 @@ const styles = StyleSheet.create({
   title: { fontSize: 24, fontWeight: 'bold', marginBottom: 20 },
   label: { fontSize: 16, fontWeight: '600', marginBottom: 8, color: '#1A1A1A' },
   input: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E0E0E0', borderRadius: 12, padding: 16, fontSize: 16, marginBottom: 8 },
+  passwordContainer: { position: 'relative', marginBottom: 8 },
+  passwordInput: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E0E0E0', borderRadius: 12, padding: 16, paddingRight: 50, fontSize: 16 },
+  eyeIcon: { position: 'absolute', right: 16, top: 16 },
   inputError: { borderColor: '#E63946' },
   errorText: { color: '#E63946', fontSize: 12, marginBottom: 12, marginTop: -2 },
   button: { backgroundColor: '#E63946', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 12 },
