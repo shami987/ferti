@@ -22,6 +22,7 @@ import CycleSettingsScreen from './src/features/tracking/CycleSettingsScreen';
 import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 import ProfileEditScreen from './src/features/profile/ProfileEditScreen';
+import CourseDetailScreen from './src/features/learn/CourseDetailScreen';
 
 export default function App() {
   return (
@@ -48,12 +49,17 @@ function AppContent() {
 
   const checkAuthStatus = async () => {
     try {
+      const hasCompletedOnboarding = await AsyncStorage.getItem('hasCompletedOnboarding');
       const token = await AsyncStorage.getItem('authToken');
-      if (token && token.length > 10) { // Basic validation
+      
+      if (token && token.length > 10) {
         setIsAuthenticated(true);
         setCurrentScreen('today');
+      } else if (hasCompletedOnboarding === 'true') {
+        setTimeout(() => {
+          setCurrentScreen('login');
+        }, 3000);
       } else {
-        // Clear invalid token
         await AsyncStorage.removeItem('authToken');
         setTimeout(() => {
           setCurrentScreen('onboarding');
@@ -116,6 +122,7 @@ function AppContent() {
       case 'calendar': return <CalendarViewScreen navigation={navigation} />;
       case 'community': return <CommunityScreen navigation={navigation} />;
       case 'learn': return <LearnScreen navigation={navigation} />;
+      case 'CourseDetail': return <CourseDetailScreen route={route} navigation={navigation} />;
       case 'settings': return <SettingsScreen navigation={navigation} />;
       case 'profileEdit': return <ProfileEditScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;

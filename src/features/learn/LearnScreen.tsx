@@ -58,6 +58,7 @@ export default function LearnScreen({ navigation }: LearnScreenProps) {
           {courses.map((course) => (
             <TouchableOpacity
               key={course.id}
+              onPress={() => navigation.navigate('CourseDetail', { course })}
               style={[styles.courseCard, { backgroundColor: colors.card, borderColor: colors.border }]}
             >
               <View style={styles.courseIcon}>
