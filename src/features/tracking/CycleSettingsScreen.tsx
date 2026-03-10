@@ -1,13 +1,27 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 export default function CycleSettingsScreen({ navigation }: any) {
   const [lastPeriodDate, setLastPeriodDate] = useState('');
   const [cycleLength, setCycleLength] = useState('28');
   const [periodLength, setPeriodLength] = useState('5');
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
+  const handleDateChange = (event: any, date: any) => {
+    if (Platform.OS === 'android') {
+      setShowDatePicker(false);
+    }
+    if (date) {
+      setSelectedDate(date);
+      const formattedDate = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+      setLastPeriodDate(formattedDate);
+    }
+  };
 
   const handleSave = async () => {
     if (!lastPeriodDate) {
@@ -40,14 +54,35 @@ export default function CycleSettingsScreen({ navigation }: any) {
       <View style={styles.content}>
         <View style={styles.card}>
           <Text style={styles.label}>Last Period Start Date</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="DD/MM/YYYY (e.g., 15/01/2025)"
-            value={lastPeriodDate}
-            onChangeText={setLastPeriodDate}
-          />
-          <Text style={styles.hint}>Enter the first day of your last period</Text>
+          <TouchableOpacity
+            style={styles.dateButton}
+            onPress={() => setShowDatePicker(true)}
+          >
+            <Ionicons name="calendar" size={20} color="#E63946" />
+            <Text style={[styles.dateButtonText, { color: lastPeriodDate ? '#1A1A1A' : '#6C757D' }]}>
+              {lastPeriodDate || 'Select date'}
+            </Text>
+          </TouchableOpacity>
+          <Text style={styles.hint}>Tap to select the first day of your last period</Text>
         </View>
+
+        {showDatePicker && (
+          <DateTimePicker
+            value={selectedDate}
+            mode="date"
+            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+            onChange={handleDateChange}
+            maximumDate={new Date()}
+          />
+        )}
+        {Platform.OS === 'ios' && showDatePicker && (
+          <TouchableOpacity
+            style={styles.datePickerDone}
+            onPress={() => setShowDatePicker(false)}
+          >
+            <Text style={styles.datePickerDoneText}>Done</Text>
+          </TouchableOpacity>
+        )}
 
         <View style={styles.card}>
           <Text style={styles.label}>Average Cycle Length (days)</Text>
@@ -92,4 +127,8 @@ const styles = StyleSheet.create({
   hint: { fontSize: 13, color: '#6C757D', marginTop: 8 },
   saveButton: { backgroundColor: '#E63946', padding: 18, borderRadius: 16, alignItems: 'center', marginTop: 20 },
   saveButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  dateButton: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#E0E0E0', borderRadius: 12, padding: 16, backgroundColor: '#F8F9FA' },
+  dateButtonText: { fontSize: 16, marginLeft: 12, flex: 1 },
+  datePickerDone: { backgroundColor: '#E63946', padding: 16, alignItems: 'center', marginTop: 12, borderRadius: 12 },
+  datePickerDoneText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
 });

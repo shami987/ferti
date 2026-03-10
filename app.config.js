@@ -7,6 +7,10 @@ module.exports = ({ config }) => {
     expo: {
       ...expo,
       scheme: expo.scheme || 'fertiterra',
+      plugins: [
+        ...(expo.plugins || []),
+        '@react-native-community/datetimepicker',
+      ],
       extra: {
         ...(expo.extra || {}),
       },
