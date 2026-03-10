@@ -23,6 +23,9 @@ import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 import ProfileEditScreen from './src/features/profile/ProfileEditScreen';
 import CourseDetailScreen from './src/features/learn/CourseDetailScreen';
+import ArticleLibraryScreen from './src/features/learn/ArticleLibraryScreen';
+import VideoTutorialsScreen from './src/features/learn/VideoTutorialsScreen';
+import FAQScreen from './src/features/learn/FAQScreen';
 
 export default function App() {
   return (
@@ -123,6 +126,9 @@ function AppContent() {
       case 'community': return <CommunityScreen navigation={navigation} />;
       case 'learn': return <LearnScreen navigation={navigation} />;
       case 'CourseDetail': return <CourseDetailScreen route={route} navigation={navigation} />;
+      case 'ArticleLibrary': return <ArticleLibraryScreen navigation={navigation} />;
+      case 'VideoTutorials': return <VideoTutorialsScreen navigation={navigation} />;
+      case 'FAQ': return <FAQScreen navigation={navigation} />;
       case 'settings': return <SettingsScreen navigation={navigation} />;
       case 'profileEdit': return <ProfileEditScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
