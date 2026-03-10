@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "fertiterra",
-    "icon": "./assets/logoo.png",
+    "icon": "./assets/logos.png",
     "userInterfaceStyle": "light",
     "development": {
       "build": {
@@ -18,7 +18,7 @@
       }
     },
     "splash": {
-      "image": "./assets/logoo.png",
+      "image": "./assets/logos.png",
       "resizeMode": "contain",
       "backgroundColor": "#D9D9D9"
     },
@@ -31,7 +31,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoo.png",
+        "foregroundImage": "./assets/logos.png",
         "backgroundColor": "#D9D9D9"
       },
       "package": "com.fertiterra.mobile"
@@ -45,7 +45,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#D9D9D9",
-          "image": "./assets/logoo.png",
+          "image": "./assets/logos.png",
           "imageWidth": 220,
           "resizeMode": "contain"
         }

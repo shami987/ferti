@@ -212,7 +212,7 @@ export default function SignupScreen({ navigation }: any) {
         <View style={styles.formContainer}>
           <Text style={styles.title}>Account Information</Text>
 
-          <Text style={styles.label}>First Name *</Text>
+          <Text style={styles.label}>First Name</Text>
           <TextInput
             style={[styles.input, firstNameError ? styles.inputError : null]}
             placeholder="Enter your first name"
@@ -222,7 +222,7 @@ export default function SignupScreen({ navigation }: any) {
           />
           {firstNameError ? <Text style={styles.errorText}>{firstNameError}</Text> : null}
 
-          <Text style={styles.label}>Last Name *</Text>
+          <Text style={styles.label}>Last Name</Text>
           <TextInput
             style={[styles.input, lastNameError ? styles.inputError : null]}
             placeholder="Enter your last name"
@@ -232,7 +232,7 @@ export default function SignupScreen({ navigation }: any) {
           />
           {lastNameError ? <Text style={styles.errorText}>{lastNameError}</Text> : null}
 
-          <Text style={styles.label}>Email Address *</Text>
+          <Text style={styles.label}>Email Address</Text>
           <TextInput
             style={[styles.input, emailError ? styles.inputError : null]}
             placeholder="name@example.com"
@@ -244,7 +244,7 @@ export default function SignupScreen({ navigation }: any) {
           />
           {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
 
-          <Text style={styles.label}>Password *</Text>
+          <Text style={styles.label}>Password</Text>
           <View style={styles.passwordContainer}>
             <TextInput
               style={[styles.passwordInput, passwordError ? styles.inputError : null]}
@@ -268,7 +268,7 @@ export default function SignupScreen({ navigation }: any) {
           />
           {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
 
-          <Text style={styles.label}>Confirm Password *</Text>
+          <Text style={styles.label}>Confirm Password</Text>
           <View style={styles.passwordContainer}>
             <TextInput
               style={[styles.passwordInput, confirmError ? styles.inputError : null]}
