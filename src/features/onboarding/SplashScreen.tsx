@@ -38,7 +38,7 @@ export default function SplashScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#D9D9D9', justifyContent: 'center', alignItems: 'center' },
-  logo: { width: 300, height: 300, marginBottom: 40, resizeMode: 'contain' },
+  logo: { width: 300, height: 300, resizeMode: 'contain' },
   brandText: { fontSize: 36, fontWeight: 'bold', marginBottom: 8 },
   brandRed: { color: '#E63946' },
   brandGreen: { color: '#2A9D8F' },

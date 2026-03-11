@@ -1,8 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // API Configuration
+// For physical device: Replace 'localhost' with your machine's IP address (e.g., 192.168.1.100)
+// Find your IP by running: ipconfig (Windows) or ifconfig (Mac/Linux)
 export const API_CONFIG = {
-  BASE_URL: 'http://192.168.1.24:3001/api',
+  BASE_URL: 'http://192.168.1.94:3001/api',
   ENDPOINTS: {
     AUTH: {
       REGISTER: '/auth/register',

@@ -52,27 +52,22 @@ function AppContent() {
 
   const checkAuthStatus = async () => {
     try {
-      const hasCompletedOnboarding = await AsyncStorage.getItem('hasCompletedOnboarding');
       const token = await AsyncStorage.getItem('authToken');
       
-      if (token && token.length > 10) {
-        setIsAuthenticated(true);
-        setCurrentScreen('today');
-      } else if (hasCompletedOnboarding === 'true') {
-        setTimeout(() => {
+      // Always show splash first
+      setTimeout(async () => {
+        if (token && token.length > 10) {
+          setIsAuthenticated(true);
+          setCurrentScreen('today');
+        } else {
           setCurrentScreen('login');
-        }, 3000);
-      } else {
-        await AsyncStorage.removeItem('authToken');
-        setTimeout(() => {
-          setCurrentScreen('onboarding');
-        }, 3000);
-      }
+        }
+      }, 8000); // Show splash for 8 seconds
     } catch (error) {
       console.error('Auth check error:', error);
       setTimeout(() => {
-        setCurrentScreen('onboarding');
-      }, 3000);
+        setCurrentScreen('login');
+      }, 8000);
     }
   };
 
@@ -98,7 +93,7 @@ function AppContent() {
       setIsAuthenticated(value);
       if (!value) {
         await AsyncStorage.removeItem('authToken');
-        setCurrentScreen('onboarding');
+        setCurrentScreen('login');
       }
     },
     login: async (token: string) => {
@@ -143,7 +138,7 @@ function AppContent() {
   return (
     <View style={styles.container}>
       {renderScreen()}
-      {showBottomNav && (
+      {showBottomNav && currentScreen !== 'splash' && (
         <View style={[styles.bottomNav, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: insets.bottom + 8 }]}>
           <View style={[styles.navPadding, { backgroundColor: colors.background }]} />
           <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>
