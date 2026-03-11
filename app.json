@@ -14,7 +14,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "your-project-id"
+        "projectId": "5e205e3b-2cb8-49c7-aa6a-2ee2e5d27956"
       }
     },
     "splash": {
@@ -41,6 +41,7 @@
     },
     "plugins": [
       "expo-font",
+      "expo-system-ui",
       [
         "expo-splash-screen",
         {
