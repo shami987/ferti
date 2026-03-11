@@ -58,6 +58,7 @@ export default function LearnScreen({ navigation }: LearnScreenProps) {
           {courses.map((course) => (
             <TouchableOpacity
               key={course.id}
+              onPress={() => navigation.navigate('CourseDetail', { course })}
               style={[styles.courseCard, { backgroundColor: colors.card, borderColor: colors.border }]}
             >
               <View style={styles.courseIcon}>
@@ -83,19 +84,28 @@ export default function LearnScreen({ navigation }: LearnScreenProps) {
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Quick Resources</Text>
           
-          <TouchableOpacity style={[styles.resourceCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('ArticleLibrary')}
+            style={[styles.resourceCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          >
             <Ionicons name="library-outline" size={20} color="#E63946" />
             <Text style={[styles.resourceText, { color: colors.text }]}>Article Library</Text>
             <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.resourceCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('VideoTutorials')}
+            style={[styles.resourceCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          >
             <Ionicons name="play-circle-outline" size={20} color="#E63946" />
             <Text style={[styles.resourceText, { color: colors.text }]}>Video Tutorials</Text>
             <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.resourceCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('FAQ')}
+            style={[styles.resourceCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          >
             <Ionicons name="help-circle-outline" size={20} color="#E63946" />
             <Text style={[styles.resourceText, { color: colors.text }]}>FAQ</Text>
             <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />

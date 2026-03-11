@@ -232,7 +232,6 @@ export default function LoginScreen({ navigation }: any) {
         <Text style={styles.footer}>
           Don't have an account? <Text style={styles.link} onPress={() => navigation.navigate('signup')}>Sign up</Text>
         </Text>
-        <Text style={styles.backLink}>Back to Home</Text>
       </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -273,5 +272,4 @@ const styles = StyleSheet.create({
   forgotPasswordText: { color: '#E63946', fontSize: 14, fontWeight: '600' },
   footer: { textAlign: 'center', marginTop: 24, color: '#6C757D' },
   link: { color: '#E63946', fontWeight: '600' },
-  backLink: { textAlign: 'center', marginTop: 16, color: '#6C757D' },
 });

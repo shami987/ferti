@@ -1,22 +1,34 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import CycleCalendar from './components/CycleCalendar';
 
 export default function CycleSettingsScreen({ navigation }: any) {
-  const [lastPeriodDate, setLastPeriodDate] = useState('');
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [cycleLength, setCycleLength] = useState('28');
   const [periodLength, setPeriodLength] = useState('5');
+  const [showCalendar, setShowCalendar] = useState(false);
+
+  const handleDateSelect = (date: Date) => {
+    setSelectedDate(date);
+    setShowCalendar(false);
+  };
+
+  const formatDate = (date: Date | null) => {
+    if (!date) return '';
+    return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+  };
 
   const handleSave = async () => {
-    if (!lastPeriodDate) {
-      Alert.alert('Error', 'Please enter your last period start date');
+    if (!selectedDate) {
+      Alert.alert('Error', 'Please select your last period start date');
       return;
     }
 
     const cycleData = {
-      lastPeriodDate,
+      lastPeriodDate: selectedDate.toISOString(),
       cycleLength: parseInt(cycleLength),
       periodLength: parseInt(periodLength),
       updatedAt: new Date().toISOString()
@@ -37,17 +49,28 @@ export default function CycleSettingsScreen({ navigation }: any) {
         <View style={{ width: 24 }} />
       </View>
 
-      <View style={styles.content}>
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.label}>Last Period Start Date</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="DD/MM/YYYY (e.g., 15/01/2025)"
-            value={lastPeriodDate}
-            onChangeText={setLastPeriodDate}
-          />
-          <Text style={styles.hint}>Enter the first day of your last period</Text>
+          <TouchableOpacity
+            style={styles.dateButton}
+            onPress={() => setShowCalendar(!showCalendar)}
+          >
+            <Ionicons name="calendar" size={20} color="#E63946" />
+            <Text style={[styles.dateButtonText, { color: selectedDate ? '#1A1A1A' : '#6C757D' }]}>
+              {selectedDate ? formatDate(selectedDate) : 'Select date'}
+            </Text>
+          </TouchableOpacity>
+          <Text style={styles.hint}>Tap to select the first day of your last period</Text>
         </View>
+
+        {showCalendar && (
+          <CycleCalendar
+            onDateSelect={handleDateSelect}
+            selectedDate={selectedDate || undefined}
+            maxDate={new Date()}
+          />
+        )}
 
         <View style={styles.card}>
           <Text style={styles.label}>Average Cycle Length (days)</Text>
@@ -76,7 +99,7 @@ export default function CycleSettingsScreen({ navigation }: any) {
         <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
           <Text style={styles.saveButtonText}>Save Changes</Text>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -90,6 +113,8 @@ const styles = StyleSheet.create({
   label: { fontSize: 16, fontWeight: '600', color: '#1A1A1A', marginBottom: 12 },
   input: { borderWidth: 1, borderColor: '#E0E0E0', borderRadius: 12, padding: 16, fontSize: 16, backgroundColor: '#F8F9FA' },
   hint: { fontSize: 13, color: '#6C757D', marginTop: 8 },
-  saveButton: { backgroundColor: '#E63946', padding: 18, borderRadius: 16, alignItems: 'center', marginTop: 20 },
+  saveButton: { backgroundColor: '#E63946', padding: 18, borderRadius: 16, alignItems: 'center', marginTop: 20, marginBottom: 20 },
   saveButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  dateButton: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#E0E0E0', borderRadius: 12, padding: 16, backgroundColor: '#F8F9FA' },
+  dateButtonText: { fontSize: 16, marginLeft: 12, flex: 1 },
 });

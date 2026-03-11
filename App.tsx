@@ -22,6 +22,10 @@ import CycleSettingsScreen from './src/features/tracking/CycleSettingsScreen';
 import ManageProfilesScreen from './src/features/tracking/ManageProfilesScreen';
 import ForgotPasswordScreen from './src/features/auth/ForgotPasswordScreen';
 import ProfileEditScreen from './src/features/profile/ProfileEditScreen';
+import CourseDetailScreen from './src/features/learn/CourseDetailScreen';
+import ArticleLibraryScreen from './src/features/learn/ArticleLibraryScreen';
+import VideoTutorialsScreen from './src/features/learn/VideoTutorialsScreen';
+import FAQScreen from './src/features/learn/FAQScreen';
 
 export default function App() {
   return (
@@ -49,21 +53,21 @@ function AppContent() {
   const checkAuthStatus = async () => {
     try {
       const token = await AsyncStorage.getItem('authToken');
-      if (token && token.length > 10) { // Basic validation
-        setIsAuthenticated(true);
-        setCurrentScreen('today');
-      } else {
-        // Clear invalid token
-        await AsyncStorage.removeItem('authToken');
-        setTimeout(() => {
-          setCurrentScreen('onboarding');
-        }, 3000);
-      }
+      
+      // Always show splash first
+      setTimeout(async () => {
+        if (token && token.length > 10) {
+          setIsAuthenticated(true);
+          setCurrentScreen('today');
+        } else {
+          setCurrentScreen('login');
+        }
+      }, 8000); // Show splash for 8 seconds
     } catch (error) {
       console.error('Auth check error:', error);
       setTimeout(() => {
-        setCurrentScreen('onboarding');
-      }, 3000);
+        setCurrentScreen('login');
+      }, 8000);
     }
   };
 
@@ -89,7 +93,7 @@ function AppContent() {
       setIsAuthenticated(value);
       if (!value) {
         await AsyncStorage.removeItem('authToken');
-        setCurrentScreen('onboarding');
+        setCurrentScreen('login');
       }
     },
     login: async (token: string) => {
@@ -116,6 +120,10 @@ function AppContent() {
       case 'calendar': return <CalendarViewScreen navigation={navigation} />;
       case 'community': return <CommunityScreen navigation={navigation} />;
       case 'learn': return <LearnScreen navigation={navigation} />;
+      case 'CourseDetail': return <CourseDetailScreen route={route} navigation={navigation} />;
+      case 'ArticleLibrary': return <ArticleLibraryScreen navigation={navigation} />;
+      case 'VideoTutorials': return <VideoTutorialsScreen navigation={navigation} />;
+      case 'FAQ': return <FAQScreen navigation={navigation} />;
       case 'settings': return <SettingsScreen navigation={navigation} />;
       case 'profileEdit': return <ProfileEditScreen navigation={navigation} />;
       case 'DailyLog': return <DailyLogScreen navigation={navigation} />;
@@ -130,7 +138,7 @@ function AppContent() {
   return (
     <View style={styles.container}>
       {renderScreen()}
-      {showBottomNav && (
+      {showBottomNav && currentScreen !== 'splash' && (
         <View style={[styles.bottomNav, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: insets.bottom + 8 }]}>
           <View style={[styles.navPadding, { backgroundColor: colors.background }]} />
           <TouchableOpacity style={styles.navItem} onPress={() => setCurrentScreen('today')}>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Animated, Platform } from 'react-native';
+import { View, Text, StyleSheet, Animated, Platform, Image } from 'react-native';
 
 export default function SplashScreen({ navigation }: any) {
   const logoScale = useRef(new Animated.Value(0)).current;
@@ -10,26 +10,23 @@ export default function SplashScreen({ navigation }: any) {
   useEffect(() => {
     const useDriver = Platform.OS !== 'web';
     Animated.sequence([
-      Animated.parallel([
-        Animated.spring(logoScale, { toValue: 1, tension: 50, friction: 7, useNativeDriver: useDriver }),
-        Animated.timing(logoRotate, { toValue: 1, duration: 800, useNativeDriver: useDriver }),
-      ]),
-      Animated.timing(brandOpacity, { toValue: 1, duration: 500, useNativeDriver: useDriver }),
-      Animated.timing(taglineOpacity, { toValue: 1, duration: 500, useNativeDriver: useDriver }),
+      Animated.spring(logoScale, { toValue: 1, tension: 30, friction: 5, useNativeDriver: useDriver }),
+      Animated.timing(brandOpacity, { toValue: 1, duration: 600, useNativeDriver: useDriver }),
+      Animated.timing(taglineOpacity, { toValue: 1, duration: 600, useNativeDriver: useDriver }),
     ]).start();
 
     const timer = setTimeout(() => {
       navigation.navigate('onboarding');
-    }, 3000);
+    }, 15000);
     return () => clearTimeout(timer);
   }, []);
 
-  const rotateY = logoRotate.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
   return (
     <View style={styles.container}>
-      <Animated.View style={[styles.logo, { transform: [{ scale: logoScale }, { perspective: 1000 }, { rotateY }] }]}>
-        <Text style={styles.logoText}>F</Text>
-      </Animated.View>
+      <Animated.Image
+        source={require('../../../assets/logos.png')}
+        style={[styles.logo, { transform: [{ scale: logoScale }] }]}
+      />
       <Animated.Text style={[styles.brandText, { opacity: brandOpacity }]}>
         <Text style={styles.brandRed}>Ferti</Text>
         <Text style={styles.brandGreen}>Terra</Text>
@@ -41,8 +38,7 @@ export default function SplashScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#D9D9D9', justifyContent: 'center', alignItems: 'center' },
-  logo: { width: 80, height: 80, borderRadius: 40, backgroundColor: '#E63946', justifyContent: 'center', alignItems: 'center', marginBottom: 16 },
-  logoText: { color: '#FFFFFF', fontSize: 40, fontWeight: 'bold' },
+  logo: { width: 300, height: 300, resizeMode: 'contain' },
   brandText: { fontSize: 36, fontWeight: 'bold', marginBottom: 8 },
   brandRed: { color: '#E63946' },
   brandGreen: { color: '#2A9D8F' },
